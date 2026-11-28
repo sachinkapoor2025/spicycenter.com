@@ -16,8 +16,8 @@ export const BULK_PACK_SIZES = [
   "1 metric ton",
 ] as const;
 
-/** Short label for the full enquiry range, including metric ton. */
-export const PACK_SIZE_RANGE = "100 gm to 1 metric ton";
+/** Customer-facing packaging line. Pack size is not a fixed list. */
+export const PACK_SIZE_RANGE = "Packaging size will be as per your requirement and availability.";
 
 export type BulkPackSize = (typeof BULK_PACK_SIZES)[number];
 

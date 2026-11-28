@@ -3,6 +3,7 @@
 import { getApiUrl } from "./env";
 import { getOrCreateSessionId } from "./session";
 import { attributionEventMetadata } from "./attribution-store";
+import { analyticsConfig } from "./analytics-config";
 import { EVENT_TYPES, type EventType, parseClientDevice } from "@spicycorner/shared";
 
 interface TrackPayload {
@@ -211,9 +212,16 @@ export function beginPageTiming(path?: string): void {
 }
 
 export const trackPageView = (path?: string) => {
+  if (typeof window === "undefined") return;
   getClientMetadata();
-  track({ type: EVENT_TYPES.PAGE_VIEW, path, immediate: true });
-  beginPageTiming(path);
+  const pagePath = path ?? window.location.pathname + window.location.search;
+  track({ type: EVENT_TYPES.PAGE_VIEW, path: pagePath, immediate: true });
+  beginPageTiming(pagePath);
+  sendGa4Event("page_view", {
+    page_path: pagePath,
+    page_location: window.location.href,
+    page_title: document.title,
+  });
 };
 export const trackProductView = (productSlug: string) =>
   track({ type: EVENT_TYPES.PRODUCT_VIEW, productSlug });
@@ -297,6 +305,25 @@ export function trackWebVital(name: string, value: number) {
   });
 }
 
+function sendGa4Event(name: string, params: Record<string, string>): void {
+  if (typeof window === "undefined" || !analyticsConfig.ga4Id) return;
+  const payload = { ...params, send_to: analyticsConfig.ga4Id };
+  const fire = () => window.gtag?.("event", name, payload);
+  if (typeof window.gtag === "function") {
+    fire();
+    return;
+  }
+  const started = Date.now();
+  const id = window.setInterval(() => {
+    if (typeof window.gtag === "function") {
+      window.clearInterval(id);
+      fire();
+    } else if (Date.now() - started > 8000) {
+      window.clearInterval(id);
+    }
+  }, 250);
+}
+
 export function trackEnquiryEvent(
   type:
     | typeof EVENT_TYPES.ENQUIRY_FORM_VIEW
@@ -311,6 +338,12 @@ export function trackEnquiryEvent(
   metadata?: Record<string, string>
 ) {
   track({ type, metadata, immediate: true });
+  if (type === EVENT_TYPES.ENQUIRY_FORM_SUBMIT) {
+    sendGa4Event("generate_lead", {
+      form: metadata?.form ?? "enquiry",
+      ...(metadata?.product ? { product: metadata.product } : {}),
+    });
+  }
 }
 
 export const trackChatSearch = (query: string, resultCount: number, intent?: string) =>

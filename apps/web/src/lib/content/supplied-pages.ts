@@ -16,7 +16,7 @@ export const HOME_SUPPLIED_SECTIONS: readonly CopySection[] = [
     heading: "Bulk Spices Supplier from India",
     paragraphs: [
       "Looking for a reliable bulk spices supplier in India? SpicyCenter welcomes wholesale and bulk supply enquiries from businesses worldwide. We assist importers, distributors, retailers, restaurants and food manufacturers looking to source bulk Indian spices directly from India.",
-      "Our enquiry-based packaging options range from 100 gm to 1 metric ton, depending on product availability and requirements. Contact us for wholesale spice prices, bulk order quotations, product specifications and packaging information.",
+      "Packaging size will be as per your requirement and availability. Contact us for wholesale spice prices, bulk order quotations, product specifications and packaging information.",
     ],
   },
   {
@@ -145,7 +145,7 @@ export const MASALA_SUPPLIED_SECTIONS: readonly CopySection[] = [
     heading: "Quality Ingredients for Food Businesses and Wholesale Buyers",
     paragraphs: [
       "The right spice blend plays an important role in maintaining flavour consistency across food preparations. Restaurants, hotels, catering companies, food manufacturers and distributors often require different blends depending on their recipes and production needs.",
-      "SpicyCenter offers a diverse selection of Indian seasoning blends for business buyers looking to explore sourcing opportunities from India. Available pack sizes range from 100 grams to 1 metric ton, depending on product availability and requirements.",
+      "SpicyCenter offers a diverse selection of Indian seasoning blends for business buyers looking to explore sourcing opportunities from India. Packaging size will be as per your requirement and availability.",
       "Whether you are looking for ingredients for commercial kitchens, retail distribution or large-scale food production, our team can help you explore suitable options.",
     ],
   },

@@ -7,8 +7,7 @@ import { getOrCreateSessionId } from "@/lib/session";
 import { trackEnquiryEvent } from "@/lib/track";
 import { whatsappChatUrl } from "@/lib/site";
 import { EMAIL_INPUT_PATTERN, EMAIL_INPUT_TITLE, isStrictEmail } from "@/lib/email";
-const UNITS = ["KG", "MT", "Tons", "Bags", "Cartons"];
-const FORMS = ["Whole", "Seeds", "Powder", "Flakes", "Crushed", "Blend", "Other"];
+const fieldClass = "mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base";
 
 export function RfqForm({
   products,
@@ -18,21 +17,11 @@ export function RfqForm({
   defaultProduct?: string;
 }) {
   const [product, setProduct] = useState(defaultProduct);
-  const [quantity, setQuantity] = useState("");
-  const [unit, setUnit] = useState("KG");
   const [destinationCountry, setDestinationCountry] = useState("");
-  const [destinationPort, setDestinationPort] = useState("");
-  const [grade, setGrade] = useState("");
-  const [form, setForm] = useState("Whole");
-  const [packaging, setPackaging] = useState("");
-  const [targetPrice, setTargetPrice] = useState("");
-  const [timeline, setTimeline] = useState("");
-  const [company, setCompany] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
-  const [specLink, setSpecLink] = useState("");
   const [website, setWebsite] = useState("");
   const [started, setStarted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -52,8 +41,8 @@ export function RfqForm({
     event.preventDefault();
     setError("");
     const digits = phone.replace(/\D/g, "");
-    if (!product.trim() || !quantity.trim() || !destinationCountry.trim() || !grade.trim() || !packaging.trim() || !timeline.trim() || !company.trim() || !name.trim()) {
-      setError("Please complete the required fields.");
+    if (!name.trim() || !product.trim()) {
+      setError("Please enter your name and the product.");
       trackEnquiryEvent(EVENT_TYPES.ENQUIRY_VALIDATION_ERROR, { form: "sourcing-rfq" });
       return;
     }
@@ -69,11 +58,6 @@ export function RfqForm({
       setError("Please enter a valid phone number with the country code.");
       return;
     }
-    if (Number(quantity) <= 0 || Number.isNaN(Number(quantity))) {
-      setError("Please enter a quantity greater than zero.");
-      return;
-    }
-
     setLoading(true);
     try {
       const sessionId = getOrCreateSessionId();
@@ -89,17 +73,8 @@ export function RfqForm({
           source: "sourcing-rfq",
           metadata: {
             product: product.trim(),
-            quantity: quantity.trim(),
-            unit,
             destinationCountry: destinationCountry.trim(),
-            destinationPort: destinationPort.trim(),
-            grade: grade.trim(),
-            productForm: form,
-            packaging: packaging.trim(),
-            targetPrice: targetPrice.trim(),
-            timeline: timeline.trim(),
-            company: company.trim(),
-            specLink: specLink.trim(),
+            packaging: "As per requirement and availability",
             message: notes.trim(),
             website,
           },
@@ -143,83 +118,36 @@ export function RfqForm({
         Website
         <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </label>
-      <label className="block text-sm sm:col-span-2">
+      <label className="block text-sm">
+        Your name
+        <input required value={name} onChange={(e) => setName(e.target.value)} onFocus={markStarted} className={fieldClass} />
+      </label>
+      <label className="block text-sm">
         Product
-        <input list="rfq-products" required value={product} onChange={(e) => setProduct(e.target.value)} onFocus={markStarted} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
+        <input list="rfq-products" required value={product} onChange={(e) => setProduct(e.target.value)} onFocus={markStarted} className={fieldClass} />
         <datalist id="rfq-products">
-          {options.map((name) => (
-            <option key={name} value={name} />
+          {options.map((item) => (
+            <option key={item} value={item} />
           ))}
         </datalist>
       </label>
       <label className="block text-sm">
-        Quantity
-        <input required inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} onFocus={markStarted} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Unit
-        <select value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base">
-          {UNITS.map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-sm">
-        Destination country
-        <input required value={destinationCountry} onChange={(e) => setDestinationCountry(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Destination port (optional)
-        <input value={destinationPort} onChange={(e) => setDestinationPort(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Grade or specification
-        <input required value={grade} onChange={(e) => setGrade(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Product form
-        <select value={form} onChange={(e) => setForm(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base">
-          {FORMS.map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-sm sm:col-span-2">
-        Packaging
-        <input required value={packaging} onChange={(e) => setPackaging(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Target price (optional)
-        <input value={targetPrice} onChange={(e) => setTargetPrice(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Delivery timeline
-        <input required value={timeline} onChange={(e) => setTimeline(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Company
-        <input required value={company} onChange={(e) => setCompany(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Your name
-        <input required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
-      </label>
-      <label className="block text-sm">
-        Business email
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} pattern={EMAIL_INPUT_PATTERN} title={EMAIL_INPUT_TITLE} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
+        Email
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} onFocus={markStarted} pattern={EMAIL_INPUT_PATTERN} title={EMAIL_INPUT_TITLE} className={fieldClass} />
       </label>
       <label className="block text-sm">
         WhatsApp or phone
-        <input value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
+        <input value={phone} onChange={(e) => setPhone(e.target.value)} onFocus={markStarted} className={fieldClass} />
       </label>
       <label className="block text-sm sm:col-span-2">
-        Specification link (optional)
-        <input value={specLink} onChange={(e) => setSpecLink(e.target.value)} placeholder="Link to a specification file" className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
+        Destination country
+        <input value={destinationCountry} onChange={(e) => setDestinationCountry(e.target.value)} className={fieldClass} />
       </label>
       <label className="block text-sm sm:col-span-2">
-        Additional requirements
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} className="mt-1 w-full min-h-11 rounded-lg border border-[#e6d5bc] bg-white px-3 py-2 text-base" />
+        Message
+        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} placeholder="Quantity or any other detail" className={fieldClass} />
       </label>
+      <p className="sm:col-span-2 text-sm text-muted">Packaging size will be as per your requirement and availability.</p>
       {error ? <p className="sm:col-span-2 text-sm text-red-700">{error}</p> : null}
       <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={loading} className="btn-primary w-full sm:!w-auto justify-center px-5 py-3 text-sm font-semibold disabled:opacity-60">
@@ -233,9 +161,6 @@ export function RfqForm({
           Or continue on WhatsApp
         </a>
       </div>
-      <p className="sm:col-span-2 text-xs text-muted">
-        File upload is not enabled. Share a link to your specification instead. SpicyCenter does not publish a price until a supplier quotation is confirmed.
-      </p>
     </form>
   );
 }

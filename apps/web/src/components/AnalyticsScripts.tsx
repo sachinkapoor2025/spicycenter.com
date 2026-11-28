@@ -2,17 +2,17 @@ import Script from "next/script";
 import { getAnalyticsIds } from "@/lib/analytics-config";
 
 /**
- * Google tag (gtag.js) — GA4 + Google Ads in one loader (no duplicate Google tags).
- * Use lazyOnload so the tag does not compete with the hero image on a phone.
+ * Google tag (gtag.js) — GA4 + Google Ads in one loader.
+ * The stub is installed first and page views are sent from the site tracker,
+ * so a client-side route change is recorded once in GA4.
  */
 export function GoogleAnalytics() {
   const { ga4Id, googleAdsId } = getAnalyticsIds();
-  // Prefer GA4 ID for the script URL (matches the Google Analytics install snippet).
   const loaderId = ga4Id || googleAdsId;
   if (!loaderId) return null;
 
   const configLines = [
-    ga4Id ? `gtag('config', '${ga4Id}');` : "",
+    ga4Id ? `gtag('config', '${ga4Id}', { send_page_view: false });` : "",
     googleAdsId ? `gtag('config', '${googleAdsId}');` : "",
   ]
     .filter(Boolean)
@@ -20,17 +20,18 @@ export function GoogleAnalytics() {
 
   return (
     <>
-      <Script
-        id="gtag-loader"
-        src={`https://www.googletagmanager.com/gtag/js?id=${loaderId}`}
-        strategy="lazyOnload"
-      />
-      <Script id="gtag-config" strategy="lazyOnload">{`
+      <Script id="gtag-config" strategy="afterInteractive">{`
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
         gtag('js', new Date());
         ${configLines}
       `}</Script>
+      <Script
+        id="gtag-loader"
+        src={`https://www.googletagmanager.com/gtag/js?id=${loaderId}`}
+        strategy="afterInteractive"
+      />
     </>
   );
 }

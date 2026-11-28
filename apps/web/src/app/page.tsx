@@ -9,7 +9,7 @@ import { TrustBadges } from "@/components/TrustBadges";
 import { loadSpiceEntities } from "@/lib/spice-data";
 import { getCatalogProducts } from "@/lib/catalog-fallback";
 import { faqJsonLd } from "@/lib/seo";
-import { featuredBilingualName, PACK_SIZE_RANGE } from "@/lib/catalogue";
+import { featuredBilingualName } from "@/lib/catalogue";
 import { spiceStockImagePath } from "@/lib/spice-stock-images";
 import { DeferredHomeRfq } from "@/components/DeferredHomeRfq";
 
@@ -191,7 +191,7 @@ export default async function HomePage() {
     },
     {
       q: "Who can buy from SpicyCenter?",
-      a: "Businesses can send an enquiry. The form asks for your name, company, phone, email, destination and products, and the enquiry type: a commercial order, a sample request or a generic product enquiry. A commercial order also asks for the quantity. It does not ask you to select a buyer category.",
+      a: "Businesses can send an enquiry. The form asks for your name, a way to reply, the product and the destination.",
     },
     {
       q: "Why don’t you show prices on the website?",
@@ -199,7 +199,7 @@ export default async function HomePage() {
     },
     {
       q: "What quantities can I order?",
-      a: `Tell us the quantity in the enquiry. Listed packs run from ${PACK_SIZE_RANGE}.`,
+      a: "Packaging size will be as per your requirement and availability.",
     },
     {
       q: "Do you deliver to the UK and Europe?",
@@ -232,8 +232,8 @@ export default async function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       <section className="border-b border-[#e6d5bc] bg-cream">
-        <div className="w-full px-4 py-6 sm:py-8 lg:py-10 grid items-center gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
-          <div className="order-2 lg:order-1">
+        <div className="grid items-stretch lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+          <div className="order-2 lg:order-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-nav">Independent Indian spice sourcing</p>
             <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[2.7rem] leading-[1.15] text-primary">
               Your Sourcing Partner for Indian Spices
@@ -257,16 +257,15 @@ export default async function HomePage() {
               </ul>
             </div>
           </div>
-          <div className="order-1 lg:order-2 overflow-hidden rounded-2xl bg-[#2c1810] shadow-card ring-1 ring-[#e6d5bc]">
+          <div className="order-1 lg:order-2 relative min-h-[19rem] self-stretch overflow-hidden bg-[#2c1810] sm:min-h-[26rem]">
             <Image
               src={homeBanners[0].src}
               alt={homeBanners[0].alt}
-              width={1600}
-              height={640}
+              fill
               priority
-              sizes="(max-width: 1024px) 100vw, 56vw"
+              sizes="(max-width: 1024px) 100vw, 58vw"
               quality={70}
-              className="h-auto w-full object-contain"
+              className="object-cover object-[62%_center]"
             />
           </div>
         </div>
@@ -294,7 +293,7 @@ export default async function HomePage() {
       <section id="requirement" className="bg-beige/60 border-y border-[#e6d5bc]">
         <div className="max-w-4xl mx-auto px-4 py-12">
           <h2 className="font-serif text-2xl sm:text-3xl text-primary">Submit your requirement</h2>
-          <p className="mt-3 text-muted leading-relaxed">Use this form or WhatsApp. We reply after the requirement is clear enough to approach suitable suppliers.</p>
+          <p className="mt-3 text-muted leading-relaxed">Tell us the product and how to reach you. Packaging size will be as per your requirement and availability.</p>
           <div className="mt-6">
             <DeferredHomeRfq products={spices.map((spice) => spice.canonicalName)} />
           </div>
@@ -313,10 +312,10 @@ export default async function HomePage() {
           </div>
           <div>
             <h2 className="font-serif text-[1.35rem] sm:text-[1.5rem] md:text-[1.7rem] text-primary leading-snug">
-              From 100 gm to 1 Metric Ton
+              Packaging
             </h2>
             <p className="mt-3 text-sm md:text-base text-primary leading-relaxed">
-              Some buyers start with a small trial pack. Others ask for a larger quantity. Listed pack sizes run from {PACK_SIZE_RANGE}. You can test a spice before a larger order inside that range. Requirements above 1 metric ton may be discussed separately, and are not a standard pack size.
+              Packaging size will be as per your requirement and availability.
             </p>
           </div>
         </div>

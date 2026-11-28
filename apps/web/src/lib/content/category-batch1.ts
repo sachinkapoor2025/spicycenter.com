@@ -22,11 +22,11 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
     slug: "whole-spices",
     title: "Whole Indian Spices in Bulk | SpicyCenter",
     description:
-      "Source whole Indian spices in bulk, from green cardamom and black pepper to star anise and nutmeg. Packs from 100 gm to 1 metric ton. Send an enquiry.",
+      "Source whole Indian spices in bulk, from green cardamom and black pepper to star anise and nutmeg. Packaging size will be as per your requirement and availability. Send an enquiry.",
     h1: "Whole Indian Spices",
     paragraphs: [
       "A whole spice keeps its oils locked inside until the moment you crush, toast or simmer it. That is why chefs and spice blenders so often buy whole and grind in-house: the aroma is fuller, and the spice holds up far longer on the shelf.",
-      "This range covers the whole spices Indian kitchens lean on every day. Green and black cardamom, black and white pepper, long pepper, star anise, nutmeg, Indian bay leaf, roasted cumin, black cumin, amchur, tamarind and kokum. All are sourced from India and supplied in pack sizes from 100 gm up to 1 metric ton.",
+      "This range covers the whole spices Indian kitchens lean on every day. Green and black cardamom, black and white pepper, long pepper, star anise, nutmeg, Indian bay leaf, roasted cumin, black cumin, amchur, tamarind and kokum. All are sourced from India. Packaging size will be as per your requirement and availability.",
       "You will not find a price on the page, because grade, crop and packaging all change the number. Pick the spices you need, tell us the quantity and where it is going, and we will reply with availability and a quote.",
     ],
     faqs: [
@@ -40,7 +40,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
       },
       {
         q: "What pack sizes are available?",
-        a: "Pack sizes run from 100 gm up to 1 metric ton. Tell us the quantity you need and we will confirm the options.",
+        a: "Packaging size will be as per your requirement and availability.",
       },
       {
         q: "How should I store whole spices?",
@@ -56,7 +56,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
     slug: "ground-spices",
     title: "Ground Indian Spices Wholesale | SpicyCenter",
     description:
-      "Bulk ground Indian spices: cumin, coriander, black pepper, fenugreek, mustard and more. 100 gm to 1 metric ton. Enquire for a wholesale quote.",
+      "Bulk ground Indian spices: cumin, coriander, black pepper, fenugreek, mustard and more. Packaging size will be as per your requirement and availability.",
     h1: "Ground Indian Spices",
     paragraphs: [
       "Ground spices are the workhorses of a busy kitchen. They dissolve into a sauce, colour a gravy evenly and save the time of grinding by hand. For restaurants, caterers and food manufacturers, that consistency matters as much as flavour.",
@@ -74,7 +74,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
       },
       {
         q: "What is the largest quantity I can order?",
-        a: "Pack sizes go up to 1 metric ton. If you need more than that, say so in your enquiry and we will talk it through.",
+        a: "Packaging size will be as per your requirement and availability.",
       },
       {
         q: "Are ground spices available for every spice in the catalogue?",
@@ -129,7 +129,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
     paragraphs: [
       "Dried herbs do a different job from spices. They bring a green, savoury or slightly bitter note that rounds a dish off instead of driving it.",
       "Our range includes fenugreek leaves, better known as kasuri methi, and Indian bay leaf. Kasuri methi is crushed between the palms and stirred into butter-based gravies and flatbread doughs near the end. Indian bay leaf, or tej patta, smells gentler and closer to cinnamon than the European bay leaf, and goes into rice, biryani and slow-cooked dishes.",
-      "Both are sourced from India and offered in pack sizes from 100 gm to 1 metric ton. Share your quantity and destination in an enquiry and we will reply with availability.",
+      "Both are sourced from India. Packaging size will be as per your requirement and availability. Share the product and destination in an enquiry and we will reply.",
     ],
     faqs: [
       {
@@ -158,7 +158,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
     slug: "seeds",
     title: "Indian Spice Seeds in Bulk | SpicyCenter",
     description:
-      "Bulk Indian spice seeds: cumin, coriander, fenugreek, fennel, mustard, nigella and ajwain. 100 gm to 1 metric ton. Send an enquiry for a quote.",
+      "Bulk Indian spice seeds: cumin, coriander, fenugreek, fennel, mustard, nigella and ajwain. Packaging size will be as per your requirement and availability.",
     h1: "Seeds & Grains",
     paragraphs: [
       "Plenty of Indian dishes begin the same way: hot oil in a pan and a spoonful of seeds. Within seconds they crackle and fill the kitchen with aroma. That is the tadka, and the seeds behind it are the heart of this category.",
@@ -176,7 +176,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
       },
       {
         q: "Can I order a small pack of seeds first?",
-        a: "Pack sizes start at 100 gm, so a small trial is possible. Mention it in your enquiry.",
+        a: "Packaging size will be as per your requirement and availability.",
       },
       {
         q: "Which seeds are used for tempering (tadka)?",
@@ -192,7 +192,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
     slug: "indian-chillies",
     title: "Dried Indian Chillies in Bulk | SpicyCenter",
     description:
-      "Dried Indian chillies including Kashmiri chilli whole, flakes and powder. Packs from 100 gm to 1 metric ton. Send an enquiry for a wholesale quote.",
+      "Dried Indian chillies including Kashmiri chilli whole, flakes and powder. Packaging size will be as per your requirement and availability.",
     h1: "Dried Chillies & Dried Ingredients",
     paragraphs: [
       "Chilli is not only about heat. Some Indian chillies are bought mainly for colour and others for the burn, and knowing which one you need saves a lot of trial and error.",
@@ -244,7 +244,7 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
       },
       {
         q: "Which pack sizes are available for premium spices?",
-        a: "Pack sizes run from 100 gm up to 1 metric ton, depending on availability. Tell us the quantity you need and we will confirm.",
+        a: "Packaging size will be as per your requirement and availability.",
       },
       {
         q: "Can I get a sample before ordering?",
@@ -260,17 +260,17 @@ export const categoryBatch1Pages: Record<string, CategoryBatch1Page> = {
     slug: "bulk-spices",
     title: "Bulk Indian Spices Supplier | SpicyCenter",
     description:
-      "Buy Indian spices in bulk for restaurants, importers and distributors. Pack sizes up to 1 metric ton. Send your quantity for a quote.",
+      "Buy Indian spices in bulk for restaurants, importers and distributors. Packaging size will be as per your requirement and availability.",
     h1: "Bulk Indian Spices",
     paragraphs: [
       "Buying spices in bulk is a different job from buying a jar. You are thinking about consistency from one lot to the next, how it is packed, how it will travel, and what paperwork the destination needs.",
-      "SpicyCenter supplies bulk Indian spices to restaurants, hotels, caterers, grocers, manufacturers, importers and distributors. Pack sizes include 5 kg, 10 kg, 15 kg, 20 kg and 25 kg, all the way up to 1 metric ton, across whole spices, ground spices and masalas.",
+      "SpicyCenter supplies bulk Indian spices to restaurants, hotels, caterers, grocers, manufacturers, importers and distributors. Packaging size will be as per your requirement and availability.",
       "Tell us what you need, how much, and where it is going. We reply with availability and a quote for your order, along with shipping options and guidance on any duties or taxes that apply to your destination.",
     ],
     faqs: [
       {
         q: "What quantities can I order in bulk?",
-        a: "Bulk packs include 5, 10, 15, 20 and 25 kg bags, up to 1 metric ton. Tell us the amount you need and we will confirm the options.",
+        a: "Packaging size will be as per your requirement and availability.",
       },
       {
         q: "Can I put several spices in one enquiry?",

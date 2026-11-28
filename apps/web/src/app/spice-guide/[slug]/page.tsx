@@ -139,7 +139,7 @@ export default async function SpiceGuidePage({ params }: Props) {
       ) : null}
 
       <Block title={`Buying ${spice.canonicalName}`}>
-        <p>Tell us the quantity you need, from 100 gm to 1 metric ton. Prices are confirmed in the reply.</p>
+        <p>Packaging size will be as per your requirement and availability. Prices are confirmed in the reply.</p>
         <FreeEnquiryCtas productName={spice.canonicalName} spiceQuery={spice.slug} />
       </Block>
       {faqs.length > 0 ? (

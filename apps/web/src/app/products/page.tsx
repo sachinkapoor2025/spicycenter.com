@@ -72,7 +72,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return pageMetadata({
     title: "Indian spice catalogue",
     description:
-      "Browse Indian spices and send an enquiry. Pack sizes from 100 gm to 1 metric ton. Origin: India.",
+      "Browse Indian spices and send an enquiry. Packaging size will be as per your requirement and availability. Origin: India.",
     path: "/products",
   });
 }

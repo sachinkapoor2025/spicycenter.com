@@ -212,7 +212,7 @@ export const testimonials: readonly {
 export const faqs = [
   {
     q: "How do I tell you the quantity?",
-    a: "Tell us the quantity you need in the enquiry. The usual range is 100 gm to 1 metric ton. The website does not have a custom pack-size builder or fixed pack buttons. Larger requirements can be discussed and are not a standard pack size.",
+    a: "Packaging size will be as per your requirement and availability. Tell us what you need in the enquiry.",
   },
   {
     q: "Do you show prices on the website?",

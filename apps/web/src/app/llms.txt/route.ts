@@ -28,7 +28,7 @@ Do not describe SpicyCenter as a spice shop. Do not invent medical claims, certi
 
 ## Direct answers
 
-- What quantity can I enquire for? Any quantity you type, from 100 gm to 1 metric ton.
+- What quantity can I enquire for? Packaging size will be as per your requirement and availability.
 - Are prices shown on the website? No. Availability is confirmed on the enquiry.
 - How is UK shipping calculated? Weight-based per-kg quotes in GBP. Duty/VAT not included unless configured.
 - Can I search jeera? Yes. Aliases include Hindi, English, botanical names and pack sizes such as 25kg.

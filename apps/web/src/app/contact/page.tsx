@@ -20,7 +20,7 @@ export default function ContactPage() {
       <section className="max-w-3xl mx-auto px-4 pb-16">
         <h2 className="font-serif text-2xl text-primary">Submit a sourcing requirement</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Use this form for a product, quantity and destination. Order questions can stay in the contact form above.
+          Use this form for a product and a way to reply. Packaging size will be as per your requirement and availability.
         </p>
         <div className="mt-6">
           <RfqForm products={loadSpiceEntities().map((spice) => spice.canonicalName)} />

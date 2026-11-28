@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       pageMetadata({
         title: MASALA_META_TITLE,
         description:
-          "Traditional and regional Indian masala blends for home cooking and food businesses, with pack sizes from 100 grams to 1 metric ton by enquiry.",
+          "Traditional and regional Indian masala blends for home cooking and food businesses. Packaging size will be as per your requirement and availability.",
         path: `/spices/${category}`,
         absoluteTitle: true,
       }),
@@ -97,7 +97,7 @@ export default async function SpiceCategoryPage({ params }: Props) {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-muted mt-2">Brand: SpicyCenter · Origin: India · Pack sizes from 100 gm to 1 metric ton</p>
+        <p className="text-sm text-muted mt-2">Brand: SpicyCenter · Origin: India · Packaging size will be as per your requirement and availability.</p>
       )}
       {spice && (
         <div className="mt-4 max-w-3xl text-muted">

@@ -23,7 +23,7 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
     <div className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="spice-heading text-3xl sm:text-4xl">Submit your requirement</h1>
       <p className="mt-3 max-w-2xl text-muted leading-relaxed">
-        Tell us the product, quantity and destination. SpicyCenter reviews the brief, approaches suitable independent suppliers, and shares only quotations that are received.
+        Tell us the product and how to reach you. Packaging size will be as per your requirement and availability.
       </p>
       <div className="mt-8">
         <RfqForm products={products} defaultProduct={product} />

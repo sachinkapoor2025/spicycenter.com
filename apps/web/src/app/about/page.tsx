@@ -58,7 +58,7 @@ export default function AboutPage() {
         <p className="text-slate-700 leading-relaxed">
           We serve importers, distributors, wholesalers and restaurant buyers looking for Indian spices such as cumin,
           chilli, turmeric and garam masala. Product information includes commonly used names in English, Hindi and Arabic
-          where available, along with pack-size options ranging from 100 g to 1 metric ton.
+          where available. Packaging size will be as per your requirement and availability.
         </p>
       </section>
       <section className="mt-10">
