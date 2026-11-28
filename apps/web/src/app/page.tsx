@@ -232,40 +232,41 @@ export default async function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       <section className="border-b border-[#e6d5bc] bg-cream">
-        <div className="grid items-stretch lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-          <div className="order-2 lg:order-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
+        <div className="grid items-center lg:grid-cols-2 lg:gap-8 lg:px-8 xl:px-12">
+          <div className="order-2 flex flex-col justify-center px-4 py-6 sm:px-6 sm:py-8 lg:order-1 lg:px-4 lg:py-8">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-nav">Independent Indian spice sourcing</p>
-            <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[2.7rem] leading-[1.15] text-primary">
+            <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[2.45rem] leading-[1.15] text-primary">
               Your Sourcing Partner for Indian Spices
             </h1>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-earth">
+            <p className="mt-3 text-base leading-relaxed text-earth sm:text-lg">
               Share your requirements, discover suitable Indian spice suppliers, compare available quotations and connect with the right sourcing partners.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               SpicyCenter does not manufacture spices or hold them as its own stock. Availability, specifications, certificates and prices are confirmed with the selected supplier.
             </p>
-            <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
-              <a href="#requirement" className="btn-primary w-full sm:!w-auto justify-center bg-nav px-5 py-3 text-sm font-semibold">Submit Your Requirement</a>
-              <Link href="/spices" className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg border border-primary/30 bg-paper px-5 py-3 text-sm font-semibold text-primary hover:border-nav hover:text-nav">Explore Our Products</Link>
+            <div className="mt-4 flex flex-col flex-wrap gap-3 sm:flex-row">
+              <a href="#requirement" className="btn-primary w-full justify-center bg-nav px-5 py-3 text-sm font-semibold sm:!w-auto">Submit Your Requirement</a>
+              <Link href="/spices" className="inline-flex w-full items-center justify-center rounded-lg border border-primary/30 bg-paper px-5 py-3 text-sm font-semibold text-primary hover:border-nav hover:text-nav sm:w-auto">Explore Our Products</Link>
             </div>
-            <div className="mt-6 rounded-2xl border border-[#e6d5bc] bg-paper p-5 shadow-card">
+            <div className="mt-4 rounded-2xl border border-[#e6d5bc] bg-paper p-4 shadow-card">
               <p className="font-serif text-xl text-primary">What you can expect</p>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-earth">
+              <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-earth">
                 <li>A written requirement, not a published list price.</li>
                 <li>Supplier options compared only where quotations exist.</li>
                 <li>Unknown details marked as pending confirmation.</li>
               </ul>
             </div>
           </div>
-          <div className="order-1 lg:order-2 relative min-h-[19rem] self-stretch overflow-hidden bg-[#2c1810] sm:min-h-[26rem]">
+          <div className="order-1 flex items-center bg-[#2c1810] lg:order-2 lg:my-6 lg:overflow-hidden lg:rounded-2xl lg:shadow-card">
             <Image
               src={homeBanners[0].src}
               alt={homeBanners[0].alt}
-              fill
+              width={1024}
+              height={384}
               priority
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              quality={70}
-              className="object-cover object-[62%_center]"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              quality={75}
+              className="h-auto w-full object-contain object-center"
             />
           </div>
         </div>
