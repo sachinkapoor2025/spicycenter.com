@@ -231,9 +231,9 @@ export default async function HomePage() {
     <div>
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
-      <section className="border-b border-[#e6d5bc] bg-cream">
-        <div className="grid items-center lg:grid-cols-2 lg:gap-8 lg:px-8 xl:px-12">
-          <div className="order-2 flex flex-col justify-center px-4 py-6 sm:px-6 sm:py-8 lg:order-1 lg:px-4 lg:py-8">
+      <section className="border-b border-[#e6d5bc] bg-cream lg:flex lg:h-[calc(100dvh-11rem)] lg:max-h-[calc(100dvh-11rem)] lg:min-h-0 lg:overflow-hidden">
+        <div className="grid w-full items-center lg:h-full lg:min-h-0 lg:grid-cols-2 lg:gap-8 lg:px-8 xl:px-12">
+          <div className="order-2 flex flex-col justify-center px-4 py-6 sm:px-6 sm:py-8 lg:order-1 lg:max-h-full lg:overflow-y-auto lg:px-4 lg:py-4">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-nav">Independent Indian spice sourcing</p>
             <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[2.45rem] leading-[1.15] text-primary">
               Your Sourcing Partner for Indian Spices
@@ -269,7 +269,7 @@ export default async function HomePage() {
               className="h-auto w-full object-contain object-center"
             />
           </div>
-          <div className="hidden min-w-0 items-center lg:order-2 lg:flex">
+          <div className="hidden h-full min-h-0 min-w-0 items-center justify-center lg:order-2 lg:flex">
             <Image
               src="/images/banner-desktop.jpg"
               alt={homeBanners[0].alt}
@@ -277,7 +277,7 @@ export default async function HomePage() {
               height={1024}
               sizes="(min-width: 1024px) 50vw, 100vw"
               quality={75}
-              className="h-auto w-full rounded-2xl object-contain object-center shadow-card"
+              className="h-auto max-h-full w-auto max-w-full rounded-2xl object-contain object-center shadow-card"
             />
           </div>
         </div>
