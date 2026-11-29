@@ -232,7 +232,7 @@ export default async function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       <section className="border-b border-[#e6d5bc] bg-cream">
-        <div className="grid items-center lg:grid-cols-2 lg:gap-8 lg:px-8 xl:px-12">
+        <div className="grid items-center lg:grid-cols-[minmax(0,1fr)_auto] lg:items-stretch lg:gap-8 lg:px-8 xl:px-12">
           <div className="order-2 flex flex-col justify-center px-4 py-6 sm:px-6 sm:py-8 lg:order-1 lg:px-4 lg:py-8">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-nav">Independent Indian spice sourcing</p>
             <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[2.45rem] leading-[1.15] text-primary">
@@ -257,16 +257,27 @@ export default async function HomePage() {
               </ul>
             </div>
           </div>
-          <div className="order-1 flex items-center bg-[#2c1810] lg:order-2 lg:my-6 lg:overflow-hidden lg:rounded-2xl lg:shadow-card">
+          <div className="order-1 flex items-center bg-[#2c1810] lg:hidden">
             <Image
               src={homeBanners[0].src}
               alt={homeBanners[0].alt}
-              width={935}
-              height={1024}
+              width={1024}
+              height={384}
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="100vw"
               quality={75}
               className="h-auto w-full object-contain object-center"
+            />
+          </div>
+          <div className="hidden min-h-0 items-stretch lg:order-2 lg:flex lg:h-0 lg:min-h-full lg:w-max">
+            <Image
+              src="/images/banner-desktop.jpg"
+              alt={homeBanners[0].alt}
+              width={935}
+              height={1024}
+              sizes="36rem"
+              quality={75}
+              className="h-full w-auto max-w-none rounded-2xl object-contain object-center shadow-card"
             />
           </div>
         </div>
