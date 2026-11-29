@@ -232,7 +232,7 @@ export default async function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       <section className="border-b border-[#e6d5bc] bg-cream">
-        <div className="grid items-center lg:grid-cols-[minmax(0,1fr)_auto] lg:items-stretch lg:gap-8 lg:px-8 xl:px-12">
+        <div className="grid items-center lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-stretch lg:gap-8 lg:px-8 xl:px-12">
           <div className="order-2 flex flex-col justify-center px-4 py-6 sm:px-6 sm:py-8 lg:order-1 lg:px-4 lg:py-8">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-nav">Independent Indian spice sourcing</p>
             <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[2.45rem] leading-[1.15] text-primary">
@@ -269,15 +269,15 @@ export default async function HomePage() {
               className="h-auto w-full object-contain object-center"
             />
           </div>
-          <div className="hidden min-h-0 items-stretch lg:order-2 lg:flex lg:h-0 lg:min-h-full lg:w-max">
+          <div className="hidden min-h-0 min-w-0 items-center justify-end lg:order-2 lg:flex lg:h-0 lg:min-h-full lg:w-full">
             <Image
               src="/images/banner-desktop.jpg"
               alt={homeBanners[0].alt}
               width={935}
               height={1024}
-              sizes="36rem"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               quality={75}
-              className="h-full w-auto max-w-none rounded-2xl object-contain object-center shadow-card"
+              className="h-auto max-h-full w-auto max-w-full rounded-2xl object-contain object-right shadow-card"
             />
           </div>
         </div>
