@@ -311,6 +311,10 @@ function AdminAnalyticsPageInner() {
             <SalesReportPanel />
           </div>
 
+          {!overview && (
+            <p className="mb-6 text-sm text-slate-500">No analytics events for this date range yet.</p>
+          )}
+
           {overview && (
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
               {[
@@ -365,6 +369,7 @@ function AdminAnalyticsPageInner() {
                 {insights.byLocation.length === 0 ? (
                   <p className="text-sm text-slate-500">No paid orders in this period yet.</p>
                 ) : (
+                  <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead className="text-left text-xs text-slate-400">
                       <tr>
@@ -387,6 +392,7 @@ function AdminAnalyticsPageInner() {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
               </section>
 
@@ -395,6 +401,7 @@ function AdminAnalyticsPageInner() {
                 {insights.byTrafficSource.length === 0 ? (
                   <p className="text-sm text-slate-500">No session data yet.</p>
                 ) : (
+                  <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead className="text-left text-xs text-slate-400">
                       <tr>
@@ -415,6 +422,7 @@ function AdminAnalyticsPageInner() {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
               </section>
             </div>
