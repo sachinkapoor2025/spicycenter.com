@@ -261,8 +261,8 @@ export default async function HomePage() {
             <Image
               src={homeBanners[0].src}
               alt={homeBanners[0].alt}
-              width={1024}
-              height={384}
+              width={935}
+              height={1024}
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
               quality={75}
