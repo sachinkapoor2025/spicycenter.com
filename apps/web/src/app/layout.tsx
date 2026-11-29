@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
@@ -22,25 +22,34 @@ import { organizationJsonLd, webSiteJsonLd, onlineStoreJsonLd, localBusinessJson
 
 const siteVerification = getSiteVerification();
 
-const sans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const sans = localFont({
+  src: [
+    { path: "../fonts/source-sans-3-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/source-sans-3-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/source-sans-3-normal.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-sans",
 });
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  style: ["normal", "italic"],
+const serif = localFont({
+  src: [
+    { path: "../fonts/source-serif-4-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/source-serif-4-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/source-serif-4-italic.woff2", weight: "600", style: "italic" },
+    { path: "../fonts/source-serif-4-italic.woff2", weight: "700", style: "italic" },
+  ],
   display: "swap",
   variable: "--font-serif",
 });
 
-const quote = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  style: ["normal", "italic"],
+const quote = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/cormorant-garamond-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/cormorant-garamond-italic.woff2", weight: "600", style: "italic" },
+    { path: "../fonts/cormorant-garamond-italic.woff2", weight: "700", style: "italic" },
+  ],
   display: "swap",
   preload: false,
   variable: "--font-quote",
