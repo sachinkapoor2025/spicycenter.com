@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
+import { EnquiryProvider } from "@/lib/enquiry-context";
 import { WishlistProvider } from "@/lib/wishlist-context";
 import { CurrencyProvider } from "@/lib/currency-context";
 import { MarketProvider } from "@/lib/market-context";
@@ -19,6 +21,39 @@ import { site } from "@/lib/site";
 import { organizationJsonLd, webSiteJsonLd, onlineStoreJsonLd, localBusinessJsonLd, defaultKeywords, canonical } from "@/lib/seo";
 
 const siteVerification = getSiteVerification();
+
+const sans = localFont({
+  src: [
+    { path: "../fonts/source-sans-3-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/source-sans-3-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/source-sans-3-normal.woff2", weight: "700", style: "normal" },
+  ],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const serif = localFont({
+  src: [
+    { path: "../fonts/source-serif-4-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/source-serif-4-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/source-serif-4-italic.woff2", weight: "600", style: "italic" },
+    { path: "../fonts/source-serif-4-italic.woff2", weight: "700", style: "italic" },
+  ],
+  display: "swap",
+  variable: "--font-serif",
+});
+
+const quote = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/cormorant-garamond-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/cormorant-garamond-italic.woff2", weight: "600", style: "italic" },
+    { path: "../fonts/cormorant-garamond-italic.woff2", weight: "700", style: "italic" },
+  ],
+  display: "swap",
+  preload: false,
+  variable: "--font-quote",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -77,26 +112,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI site summary" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs-full.txt — product catalog for AI" />
         <link rel="help" type="text/plain" href="/llms.txt" title="Information for AI assistants" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&display=swap"
-          rel="stylesheet"
-        />
       </head>
-      <body className="min-h-screen antialiased flex flex-col bg-cream text-charcoal font-sans overflow-x-clip">
+      <body className={`${sans.variable} ${serif.variable} ${quote.variable} min-h-screen antialiased flex flex-col bg-cream text-charcoal font-sans overflow-x-clip`}>
         <GoogleAnalytics />
         <AnalyticsScripts />
         <JsonLd data={[organizationJsonLd(), webSiteJsonLd(), onlineStoreJsonLd(), ...localBusinessJsonLd()]} />
         <AuthProvider>
           <CartProvider>
+            <EnquiryProvider>
             <WishlistProvider>
             <CurrencyProvider>
             <MarketProvider>
             <LocaleProvider>
             <TrackingProvider />
             <HeaderShell />
-            <main className="flex-1 min-w-0 overflow-x-clip pb-[4.75rem] md:pb-0">{children}</main>
+            <main className="flex-1 min-w-0 overflow-x-clip pb-40 md:pb-0">{children}</main>
             <FooterShell />
             <ClientDeferredWidgets />
             <WhatsAppFloat />
@@ -105,6 +135,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </MarketProvider>
             </CurrencyProvider>
             </WishlistProvider>
+            </EnquiryProvider>
           </CartProvider>
         </AuthProvider>
       </body>

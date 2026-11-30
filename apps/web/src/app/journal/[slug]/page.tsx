@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { blogPosts } from "@/lib/content/blog-posts";
 import { getJournalPost, listJournalPosts } from "@/lib/content/journal-posts";
+import Image from "next/image";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return listJournalPosts().map((p) => ({ slug: p.slug }));
+  const slugs = new Set([...listJournalPosts(), ...blogPosts].map((p) => p.slug));
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,7 +38,7 @@ export default async function JournalPostPage({ params }: Props) {
   ];
 
   return (
-    <article className="max-w-3xl mx-auto px-4 py-10">
+    <article className="w-full px-4 py-10">
       <JsonLd
         data={[
           articleJsonLd({
@@ -59,33 +62,44 @@ export default async function JournalPostPage({ params }: Props) {
             day: "numeric",
           })}
         </time>
-        <h1 className="text-2xl sm:text-3xl font-bold text-primary mt-2 mb-3">{post.title}</h1>
+        {post.image ? (
+          <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-xl bg-[#f6efe3]">
+            <Image src={post.image} alt={post.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 720px" />
+          </div>
+        ) : null}
+        <h1 className="text-2xl sm:text-3xl font-bold text-primary mt-4 mb-3">{post.title}</h1>
         <p className="text-lg text-slate-600">{post.excerpt}</p>
       </header>
       <div className="space-y-8">
         {post.sections.map((section, i) => (
           <section key={i}>
             {section.heading && <h2 className="text-xl font-bold text-primary mb-3">{section.heading}</h2>}
-            {section.paragraphs.map((p) => (
+            {section.paragraphs.map((p, pi) => (
               <p key={p} className="text-slate-700 leading-relaxed mb-4">
-                {p}
+                {i === 0 && pi === 0 ? (
+                  <>
+                    {p}{" "}
+                    <Link href="/spice-guide" className="text-nav font-semibold hover:underline">
+                      Spice guide
+                    </Link>
+                    {", "}
+                    <Link href="/spices/whole-spices" className="text-nav font-semibold hover:underline">
+                      whole spices
+                    </Link>
+                    {" and "}
+                    <Link href="/spices/ground-spices" className="text-nav font-semibold hover:underline">
+                      ground spices
+                    </Link>
+                    {" are listed in the catalogue."}
+                  </>
+                ) : (
+                  p
+                )}
               </p>
             ))}
           </section>
         ))}
       </div>
-      {post.relatedCategory && (
-        <p className="mt-10">
-          <Link href={`/categories/${post.relatedCategory}`} className="text-nav font-semibold">
-            Shop {post.relatedCategory.replace(/-/g, " ")} →
-          </Link>
-        </p>
-      )}
-      <p className="mt-8 text-sm">
-        <Link href="/journal" className="text-nav">
-          ← All journal articles
-        </Link>
-      </p>
     </article>
   );
 }

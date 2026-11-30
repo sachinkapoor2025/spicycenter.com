@@ -14,7 +14,8 @@ type NavItem =
 
 const navItems: NavItem[] = [
   { type: "link", href: "/admin", label: "Dashboard", exact: true, vendorAllowed: true },
-  { type: "link", href: "/admin/orders", label: "Orders", vendorAllowed: true },
+  { type: "link", href: "/admin/sourcing", label: "Sourcing RFQs" },
+  { type: "link", href: "/admin/leads", label: "Leads" },
   {
     type: "group",
     id: "analytics",
@@ -46,9 +47,6 @@ const navItems: NavItem[] = [
   { type: "link", href: "/admin/spices", label: "Spices" },
   { type: "link", href: "/admin/keywords", label: "Keyword map" },
   { type: "link", href: "/admin/seo", label: "SEO ops" },
-  { type: "link", href: "/admin/market-prices", label: "Market Prices" },
-  { type: "link", href: "/admin/wholesale", label: "Wholesale Quotes" },
-  { type: "link", href: "/admin/bulk-pricing", label: "Bulk Pricing" },
   { type: "link", href: "/admin/compliance", label: "Compliance" },
   { type: "link", href: "/admin/categories", label: "Categories" },
   { type: "link", href: "/admin/shipping", label: "Shipping" },

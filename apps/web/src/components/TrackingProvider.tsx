@@ -20,11 +20,10 @@ export function TrackingProvider() {
 
   useEffect(() => {
     captureAttributionFromLocation();
-    void ensureVisitorGeo().then(() => {
-      trackPageLeave();
-      trackPageView(pathname);
-      trackLivePresence();
-    });
+    trackPageLeave();
+    trackPageView(pathname);
+    trackLivePresence();
+    void ensureVisitorGeo().then(() => trackLivePresence());
   }, [pathname]);
 
   useEffect(() => {

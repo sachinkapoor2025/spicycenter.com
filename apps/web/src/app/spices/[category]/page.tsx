@@ -9,13 +9,27 @@ import { SpiceSkuCard } from "@/components/SpiceSkuCard";
 import { featuredBilingualName } from "@/lib/catalogue";
 import { JsonLd } from "@/components/JsonLd";
 import { getCategoryBatch1 } from "@/lib/content/category-batch1";
+import { SuppliedPageCopy } from "@/components/SuppliedPageCopy";
+import { MASALA_SUPPLIED_H1, MASALA_SUPPLIED_INTRO, MASALA_SUPPLIED_SECTIONS } from "@/lib/content/supplied-pages";
 
 type Props = { params: Promise<{ category: string }> };
 
-const MASALA_META_TITLE = "Indian Masala Blends: Garam Masala UK & EU | SpicyCenter";
+const MASALA_META_TITLE = "Indian Masala Blends for Authentic Flavours | SpicyCenter";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
+  if (category === "indian-masalas") {
+    return withAbsoluteSocialTitle(
+      pageMetadata({
+        title: MASALA_META_TITLE,
+        description:
+          "Traditional and regional Indian masala blends for home cooking and food businesses. Packaging size will be as per your requirement and availability.",
+        path: `/spices/${category}`,
+        absoluteTitle: true,
+      }),
+      MASALA_META_TITLE,
+    );
+  }
   const batch = getCategoryBatch1(category);
   if (batch) {
     return withAbsoluteSocialTitle(
@@ -26,18 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         absoluteTitle: true,
       }),
       batch.title,
-    );
-  }
-  if (category === "indian-masalas") {
-    return withAbsoluteSocialTitle(
-      pageMetadata({
-        title: MASALA_META_TITLE,
-        description:
-          "Authentic Indian masala blends including garam masala, sambar and chettinad. Enquire for bulk packs for the UK, Europe and worldwide.",
-        path: `/spices/${category}`,
-        absoluteTitle: true,
-      }),
-      MASALA_META_TITLE,
     );
   }
   const spice = getSpiceBySlug(category);
@@ -73,23 +75,29 @@ export default async function SpiceCategoryPage({ params }: Props) {
   const bilingual = featuredBilingualName(title, spice?.slug ?? category);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="w-full px-4 py-10">
       {batch ? <JsonLd data={faqJsonLd(batch.faqs)} /> : null}
       <p className="text-sm text-muted"><Link href="/spices">Shop</Link> / {title}</p>
-      <h1 className="spice-heading text-4xl mt-2">{batch?.h1 ?? title}</h1>
-      {bilingual ? (
+      <h1 className="spice-heading text-3xl sm:text-4xl mt-2">{category === "indian-masalas" ? MASALA_SUPPLIED_H1 : batch?.h1 ?? title}</h1>
+      {category === "indian-masalas" ? (
+        <div className="mt-4 max-w-3xl space-y-3 text-muted leading-relaxed">
+          {MASALA_SUPPLIED_INTRO.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      ) : bilingual ? (
         <p className="text-lg text-muted mt-1" lang="ar" dir="rtl">
           {bilingual.english} — {bilingual.arabic}
         </p>
       ) : null}
-      {batch ? (
+      {category === "indian-masalas" ? null : batch ? (
         <div className="mt-4 max-w-3xl space-y-4 text-muted leading-relaxed">
           {batch.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
       ) : (
-        <p className="text-sm text-muted mt-2">Brand: SpicyCenter · Origin: India · Pack sizes from 100 gm to 1 metric ton</p>
+        <p className="text-sm text-muted mt-2">Brand: SpicyCenter · Origin: India · Packaging size will be as per your requirement and availability.</p>
       )}
       {spice && (
         <div className="mt-4 max-w-3xl text-muted">
@@ -103,11 +111,17 @@ export default async function SpiceCategoryPage({ params }: Props) {
           </Link>
         </div>
       )}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+      <p className="mt-6 text-sm">
+        <Link href={`/rfq?product=${encodeURIComponent(title)}`} className="text-nav font-semibold">
+          Submit a sourcing requirement for {title}
+        </Link>
+      </p>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-8">
         {products.map((p) => (
           <SpiceSkuCard key={p.slug} product={p} />
         ))}
       </div>
+      {category === "indian-masalas" ? <SuppliedPageCopy sections={MASALA_SUPPLIED_SECTIONS} className="mt-12" /> : null}
       {batch ? (
         <section className="mt-14">
           <h2 className="spice-heading text-2xl sm:text-3xl">FAQs</h2>

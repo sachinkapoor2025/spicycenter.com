@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
+    <div className="w-full px-4 py-12">
       <h1 className="text-3xl font-bold text-primary mb-6">Privacy Policy</h1>
       <div className="space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
         <p>
@@ -45,9 +45,19 @@ export default function PrivacyPage() {
         </p>
         <p className="text-slate-500 text-sm">Last updated: June 2025</p>
         <p>
-          <Link href="/" className="text-nav font-semibold hover:underline">
-            ← Back to home
+          Related notes:{" "}
+          <Link href="/legal/privacy" className="text-nav font-semibold hover:underline">
+            legal privacy
           </Link>
+          ,{" "}
+          <Link href="/terms" className="text-nav font-semibold hover:underline">
+            terms of use
+          </Link>
+          , and{" "}
+          <Link href="/contact" className="text-nav font-semibold hover:underline">
+            contact
+          </Link>
+          .
         </p>
       </div>
     </div>

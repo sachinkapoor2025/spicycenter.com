@@ -2,19 +2,15 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import {
-  CATALOGUE_ENQUIRY_SAMPLE_NOTICE,
   ENQUIRY_KINDS,
   ENQUIRY_MARKETS,
   EVENT_TYPES,
   catalogueEnquiryLocationFields,
-  shouldShowOverseasContainerDisclaimer,
-  shouldShowSampleNotice,
   type CatalogueEnquiryIssue,
 } from "@spicycorner/shared";
 import { api } from "@/lib/api";
 import {
   INDIA_STATES_AND_UTS,
-  OVERSEAS_COMMERCIAL_MOQ_LABEL,
   PREFERRED_CONTACT_CHANNELS,
   WHATSAPP_HANDOFF_RECORDED_MESSAGE,
   buildCatalogueEnquiryRequest,
@@ -74,7 +70,7 @@ function initialValues(country: string): EnquiryFormValues {
   const destination = resolveEnquiryDestination(country);
   return {
     market: destination.market,
-    kind: "",
+    kind: ENQUIRY_KINDS.SIMPLE_PRODUCT_ENQUIRY,
     state: "",
     city: "",
     country: destination.country,
@@ -88,14 +84,6 @@ function initialValues(country: string): EnquiryFormValues {
     website: "",
     products: [],
   };
-}
-
-function choiceClass(selected: boolean) {
-  return `flex items-center gap-2 min-h-11 min-w-0 rounded-lg border px-3 py-2 cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-nav ${
-    selected
-      ? "border-nav bg-[#fff6ee] shadow-[inset_0_0_0_1px_#c45c26]"
-      : "border-[#e6d5bc] bg-paper hover:border-nav/60"
-  }`;
 }
 
 function visibleEnquiryKind(kind: string): string {
@@ -142,8 +130,6 @@ export function WholesaleQuoteForm({
 
   const locationFields = catalogueEnquiryLocationFields(form.market);
   const showQuantity = pickerQuantityFieldsVisible(form.kind);
-  const showContainerNotice = shouldShowOverseasContainerDisclaimer(form.market, form.kind);
-  const showSampleNotice = shouldShowSampleNotice(form.kind);
   const locked = forceLock || isEnquiryResubmitLocked(outcome);
   const spiceLabel =
     selections.find((row) => row.name.trim())?.name.trim() || defaultProduct.trim() || "Indian spices";
@@ -423,7 +409,7 @@ export function WholesaleQuoteForm({
         </label>
         <label className="text-sm min-w-0">
           <span className="block mb-1 font-medium">Email*</span>
-          <input type="email" className={fieldClass} autoComplete="email" value={form.email} onChange={(e) => patch({ email: e.target.value })} />
+          <input type="email" className={fieldClass} autoComplete="email" pattern="[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}" title="Enter a valid email address." value={form.email} onChange={(e) => patch({ email: e.target.value })} />
           {enquiryIssueMessage(issues, "email") ? (
             <span className="block mt-1 text-xs text-red-800">{enquiryIssueMessage(issues, "email")}</span>
           ) : null}
@@ -431,34 +417,6 @@ export function WholesaleQuoteForm({
       </div>
 
       <DestinationCountryField market={form.market} country={form.country} issue={destinationIssue} onSelect={selectDestination} />
-
-      <fieldset className="grid gap-2 min-w-0 border-0 p-0">
-        <legend className="text-sm font-medium text-primary mb-1 px-0">Enquiry type*</legend>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          {ENQUIRY_TYPE_OPTIONS.map((option) => (
-            <label key={option.id} className={choiceClass(form.kind === option.id)}>
-              <input
-                type="radio"
-                name="kind"
-                value={option.id}
-                checked={form.kind === option.id}
-                onChange={() => patch({ kind: option.id })}
-                className="shrink-0 accent-[#c45c26]"
-              />
-              <span className="text-sm font-semibold text-primary leading-snug">{option.label}</span>
-            </label>
-          ))}
-        </div>
-        {enquiryIssueMessage(issues, "kind") ? (
-          <p className="text-xs text-red-800">{enquiryIssueMessage(issues, "kind")}</p>
-        ) : null}
-        {showContainerNotice ? (
-          <p className="rounded-lg border border-[#e6d5bc] bg-[#fffaf3] px-3 py-2 text-sm">{OVERSEAS_COMMERCIAL_MOQ_LABEL}</p>
-        ) : null}
-        {showSampleNotice ? (
-          <p className="rounded-lg border border-[#e6d5bc] bg-[#fffaf3] px-3 py-2 text-sm">{CATALOGUE_ENQUIRY_SAMPLE_NOTICE}</p>
-        ) : null}
-      </fieldset>
 
       <div className="grid gap-2 min-w-0">
         <p className="text-sm font-medium text-primary">Products*</p>
@@ -496,6 +454,7 @@ export function WholesaleQuoteForm({
         </div>
       ) : null}
 
+      <p className="text-sm text-muted">Packaging size will be as per your requirement and availability.</p>
       <label className="text-sm min-w-0">
         <span className="block mb-1 font-medium">Message</span>
         <textarea

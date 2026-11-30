@@ -83,11 +83,11 @@ export default async function SpicesIndex({
   const shown = products.slice(0, 48);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="w-full px-4 py-10">
       <p className="text-sm text-muted"><Link href="/">Home</Link> / Shop spices</p>
       <h1 className="spice-heading text-3xl sm:text-4xl mt-2">Indian spice catalogue</h1>
       <p className="mt-3 text-muted max-w-2xl">
-        Browse by spice type. Every product can be enquired in pack sizes from 100 gm to 1 metric ton. Origin: India. Worldwide delivery is arranged on enquiry. {products.length} matching products.
+        Browse by spice type. Packaging size will be as per your requirement and availability. Origin: India. Worldwide delivery is arranged on enquiry. {products.length} matching products.
         {q ? ` Search: “${q}”.` : ""}
       </p>
       <div className="flex flex-wrap gap-2 mt-6">
@@ -98,7 +98,7 @@ export default async function SpicesIndex({
         ))}
         <Link href="/enquiry" className="rounded-full border px-3 py-1 text-sm">Enquire Now</Link>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-8">
         {shown.map((p) => (
           <SpiceSkuCard key={p.slug} product={p} />
         ))}

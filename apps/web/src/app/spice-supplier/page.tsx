@@ -25,7 +25,7 @@ export default function SpiceSupplierPage() {
       <ul className="mt-6 space-y-2 text-sm">
         <li>Origin: India, with growing regions named when the lot supports it.</li>
         <li>Forms: whole and ground. Grades only when they apply to that spice.</li>
-        <li>Packs: 100g–5kg retail; 10kg, 25kg and 50kg wholesale bags.</li>
+        <li>Packaging size will be as per your requirement and availability.</li>
         <li>Buyers: restaurants, hotels, caterers, manufacturers, grocers, importers and distributors.</li>
       </ul>
       <div className="mt-8 flex flex-wrap gap-3 text-sm">

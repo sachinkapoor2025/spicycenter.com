@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata, withAbsoluteSocialTitle } from "@/lib/seo";
 import { listJournalPosts } from "@/lib/content/journal-posts";
 import { listAllBlogPosts } from "@/lib/content/seo-blog";
+import { SuppliedPageCopy } from "@/components/SuppliedPageCopy";
+import { JOURNAL_SUPPLIED_H1, JOURNAL_SUPPLIED_INTRO, JOURNAL_SUPPLIED_SECTIONS } from "@/lib/content/supplied-pages";
 
-const JOURNAL_META_TITLE = "Spice Journal: Guides, Storage & Cooking Notes | SpicyCenter";
+const JOURNAL_META_TITLE = "Indian Spice Journal: Tips and Sourcing | SpicyCenter";
 
 export const metadata: Metadata = withAbsoluteSocialTitle(
   pageMetadata({
     title: JOURNAL_META_TITLE,
     description:
-      "Spice guides and storage advice from SpicyCenter for UK and European kitchens. Learn how to store Indian spices and choose between whole and ground.",
+      "The SpicyCenter journal covers Indian spice varieties, storage, cooking techniques, harvests and sourcing for cooks and food businesses.",
     path: "/journal",
     absoluteTitle: true,
   }),
@@ -21,30 +24,38 @@ export default function JournalPage() {
   const journal = listJournalPosts();
   const blog = listAllBlogPosts();
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="spice-heading text-4xl">Spice journal</h1>
-      <p className="mt-3 text-muted leading-relaxed">
-        Longer notes for UK and EU cooks: storage, substitutions, harvest calendars, and import FAQs. Articles use
-        Article schema. They are culinary and operational, not medical claims and not live farm reports we have not
-        filed.
-      </p>
+    <div className="w-full px-4 py-12">
+      <h1 className="spice-heading text-3xl sm:text-4xl">{JOURNAL_SUPPLIED_H1}</h1>
+      {JOURNAL_SUPPLIED_INTRO.map((paragraph) => (
+        <p key={paragraph} className="mt-3 text-muted leading-relaxed max-w-3xl">
+          {paragraph}
+        </p>
+      ))}
       <h2 className="font-serif text-2xl text-primary mt-10">Journal</h2>
-      <ul className="mt-4 space-y-4">
+      <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {journal.map((post) => (
-          <li key={post.slug} className="card-spice p-5">
-            <Link href={`/journal/${post.slug}`} className="font-serif text-xl text-nav">
-              {post.title}
+          <li key={post.slug} className="card-spice overflow-hidden">
+            <Link href={`/journal/${post.slug}`} className="block">
+              <div className="relative aspect-[16/9] bg-[#f6efe3]">
+                <Image src={post.image} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+              </div>
+              <span className="block p-5">
+                <span className="font-serif text-xl text-nav">{post.title}</span>
+                <p className="text-sm text-muted mt-1">{post.excerpt}</p>
+              </span>
             </Link>
-            <p className="text-sm text-muted mt-1">{post.excerpt}</p>
           </li>
         ))}
       </ul>
       <h2 className="font-serif text-2xl text-primary mt-12">From the blog</h2>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {blog.map((post) => (
-          <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className="text-nav">
-              {post.title}
+          <li key={post.slug} className="card-spice overflow-hidden">
+            <Link href={`/journal/${post.slug}`} className="block">
+              <div className="relative aspect-[16/9] bg-[#f6efe3]">
+                <Image src={post.image} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+              </div>
+              <span className="block p-5 font-serif text-lg text-nav">{post.title}</span>
             </Link>
           </li>
         ))}
@@ -62,6 +73,7 @@ export default function JournalPage() {
           Comparisons
         </Link>
       </p>
+      <SuppliedPageCopy sections={JOURNAL_SUPPLIED_SECTIONS} className="mt-12" />
     </div>
   );
 }

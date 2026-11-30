@@ -59,7 +59,15 @@ const STATUS_OPTIONS: { id: string; label: string }[] = [
   { id: LEAD_STATUS.CONTACTED, label: "Contacted" },
   { id: LEAD_STATUS.FOLLOW_UP, label: "Follow-up" },
   { id: LEAD_STATUS.QUALIFIED, label: "Qualified" },
+  { id: LEAD_STATUS.UNDER_REVIEW, label: "Under review" },
+  { id: LEAD_STATUS.REQUIREMENT_CLARIFICATION, label: "Requirement clarification" },
+  { id: LEAD_STATUS.VENDOR_SEARCH, label: "Vendor search" },
+  { id: LEAD_STATUS.SENT_TO_VENDORS, label: "Sent to vendors" },
+  { id: LEAD_STATUS.QUOTES_RECEIVED, label: "Quotations received" },
+  { id: LEAD_STATUS.COMPARISON_IN_PROGRESS, label: "Comparison in progress" },
   { id: LEAD_STATUS.QUOTATION_SENT, label: "Quotation sent" },
+  { id: LEAD_STATUS.QUOTE_SENT, label: "Quote sent" },
+  { id: LEAD_STATUS.QUOTE_SHARED, label: "Quote shared with buyer" },
   { id: LEAD_STATUS.NEGOTIATION, label: "Negotiation" },
   { id: LEAD_STATUS.CONVERTED, label: "Converted" },
   { id: LEAD_STATUS.WON, label: "Won" },
@@ -83,6 +91,7 @@ export function LeadsPanel() {
   const [filteredTotal, setFilteredTotal] = useState<number | undefined>();
   const [filteredTotalExact, setFilteredTotalExact] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -126,6 +135,7 @@ export function LeadsPanel() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setError("");
     const params = new URLSearchParams();
     params.set("limit", String(pageSize));
     params.set("dir", sortDir);
@@ -148,13 +158,14 @@ export function LeadsPanel() {
         pageCursorsRef.current = cursors;
         setHasNextPage(Boolean(d.nextCursor));
       })
-      .catch(() => {
+      .catch((err) => {
         if (cancelled) return;
         setLeads([]);
         setTotal(0);
         setFilteredTotal(undefined);
         setFilteredTotalExact(true);
         setHasNextPage(false);
+        setError(err instanceof Error ? err.message : "Could not load leads");
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -365,12 +376,14 @@ export function LeadsPanel() {
         )}
       </TableControls>
 
+      {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
+
       {loading ? (
         <p className="text-slate-500">Loading…</p>
       ) : leads.length === 0 ? (
         <p className="text-slate-600">No leads found.</p>
       ) : (
-        <div className="bg-white rounded-lg overflow-hidden border">
+        <div className="bg-white rounded-lg border overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-slate-50">
               <tr className="text-left">
@@ -385,6 +398,7 @@ export function LeadsPanel() {
                 </th>
                 <th className="py-3 px-4">Name</th>
                 <th className="py-3 px-4">Contact</th>
+                <th className="py-3 px-4">Enquiry</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4">Source</th>
                 <th className="py-3 px-4">Notify</th>
@@ -414,6 +428,12 @@ export function LeadsPanel() {
                     <td className="py-3 px-4">
                       <div>{l.email ?? "—"}</div>
                       {l.phone && <div className="text-xs text-slate-400">{l.phone}</div>}
+                    </td>
+                    <td className="py-3 px-4 max-w-[16rem]">
+                      <p className="line-clamp-2 text-xs text-slate-600">
+                        {l.metadata?.product || l.productSlug || "Enquiry"}
+                        {l.metadata?.message ? ` — ${l.metadata.message}` : ""}
+                      </p>
                     </td>
                     <td className="py-3 px-4">
                       <select
@@ -453,7 +473,7 @@ export function LeadsPanel() {
                   </tr>
                   {expanded === l.leadId && (
                     <tr className="border-t bg-slate-50">
-                      <td colSpan={8} className="py-3 px-4 text-sm">
+                      <td colSpan={9} className="py-3 px-4 text-sm">
                         <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
                           {leadEnquiryFields(l).map((row) => (
                             <div key={row.label} className={row.label === "Message" ? "sm:col-span-2" : ""}>

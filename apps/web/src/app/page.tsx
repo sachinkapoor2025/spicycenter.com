@@ -4,20 +4,14 @@ import Link from "next/link";
 import { pageMetadata, withAbsoluteSocialTitle } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { exploreCategories, site, homeBanners } from "@/lib/site";
-import { HomeBannerSlider } from "@/components/HomeBannerSlider";
 import { ProductReviewsPreview } from "@/components/ProductReviewsPreview";
 import { TrustBadges } from "@/components/TrustBadges";
 import { loadSpiceEntities } from "@/lib/spice-data";
 import { getCatalogProducts } from "@/lib/catalog-fallback";
 import { faqJsonLd } from "@/lib/seo";
-import { featuredBilingualName, PACK_SIZE_RANGE } from "@/lib/catalogue";
+import { featuredBilingualName } from "@/lib/catalogue";
 import { spiceStockImagePath } from "@/lib/spice-stock-images";
-
-const HOME_H1 = "Indian Spices, Masalas & Food Ingredients, Sourced from India for the World";
-const HOME_INTRO = [
-  "Good cooking starts long before the pan gets hot. It starts with a cumin seed that actually smells like cumin, a turmeric that colours the dish properly, and a pepper that still has some bite left in it.",
-  "That is what we try to put in your hands at SpicyCenter. Spices and masalas are the main catalogue, supplied to businesses across the UK, Europe, the Middle East and beyond. Rice and other food-ingredient enquiries may be discussed separately, subject to availability. Whether you run a restaurant, a grocery chain, a distribution business or a private-label brand, you get the same thing: clear product information, sensible pack sizes and a real person replying to your enquiry.",
-] as const;
+import { DeferredHomeRfq } from "@/components/DeferredHomeRfq";
 
 const SHOP_TYPE_NOTES = [
   ["Whole Spices", "Cumin, cardamom, cloves, pepper and more, with their aroma intact."],
@@ -39,9 +33,9 @@ const POPULAR_SPICES = [
   ["Clove", ""],
 ] as const;
 
-const HOME_META_TITLE = "Indian Spices Wholesale for UK & Europe | SpicyCenter";
+const HOME_META_TITLE = "Your Sourcing Partner for Indian Spices | SpicyCenter";
 const HOME_META_DESCRIPTION =
-  "Authentic Indian spices, masalas and rice for wholesale enquiry to the UK, Europe and worldwide. Send your quantity and destination and we will reply.";
+  "Share a spice sourcing requirement with SpicyCenter. We identify suitable independent Indian suppliers, compare available quotations and help connect you with the right option.";
 
 export const metadata: Metadata = withAbsoluteSocialTitle(
   pageMetadata({
@@ -53,7 +47,9 @@ export const metadata: Metadata = withAbsoluteSocialTitle(
   HOME_META_TITLE,
 );
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+const BELOW_FOLD = "[content-visibility:auto] [contain-intrinsic-size:auto_28rem]";
 
 /**
  * Subject center (0–1) of each 240×240 category photo, measured from non-background pixels.
@@ -195,7 +191,7 @@ export default async function HomePage() {
     },
     {
       q: "Who can buy from SpicyCenter?",
-      a: "Businesses can send an enquiry. The form asks for your name, company, phone, email, destination and products, and the enquiry type: a commercial order, a sample request or a generic product enquiry. A commercial order also asks for the quantity. It does not ask you to select a buyer category.",
+      a: "Businesses can send an enquiry. The form asks for your name, a way to reply, the product and the destination.",
     },
     {
       q: "Why don’t you show prices on the website?",
@@ -203,7 +199,7 @@ export default async function HomePage() {
     },
     {
       q: "What quantities can I order?",
-      a: `Listed pack sizes range from ${PACK_SIZE_RANGE}. Tell us the quantity you need in the enquiry form and we will reply with the options. Larger requirements may be discussed separately, and are not a standard or guaranteed pack size.`,
+      a: "Packaging size will be as per your requirement and availability.",
     },
     {
       q: "Do you deliver to the UK and Europe?",
@@ -215,7 +211,7 @@ export default async function HomePage() {
     },
     {
       q: "How are single spices and blends described?",
-      a: "A single spice is sold as that spice. Traditional blends are named as blends. We do not describe a blend as a single spice.",
+      a: "A single spice is sold as that spice. A blend is named as a blend.",
     },
     {
       q: "Where do your spices come from?",
@@ -235,10 +231,76 @@ export default async function HomePage() {
     <div>
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
-      <HomeBannerSlider banners={homeBanners} />
+      <section className="border-b border-[#e6d5bc] bg-cream">
+        <Image
+          src={homeBanners[0].src}
+          alt={homeBanners[0].alt}
+          width={1024}
+          height={341}
+          priority
+          sizes="100vw"
+          quality={75}
+          className="block h-auto w-full object-contain object-center"
+        />
+        <div className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-12">
+          <div className="flex flex-col justify-center">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-nav">Independent Indian spice sourcing</p>
+            <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[2.45rem] leading-[1.15] text-primary">
+              Your Sourcing Partner for Indian Spices
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-earth sm:text-lg">
+              Share your requirements, discover suitable Indian spice suppliers, compare available quotations and connect with the right sourcing partners.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              SpicyCenter does not manufacture spices or hold them as its own stock. Availability, specifications, certificates and prices are confirmed with the selected supplier.
+            </p>
+            <div className="mt-4 flex flex-col flex-wrap gap-3 sm:flex-row">
+              <a href="#requirement" className="btn-primary w-full justify-center bg-nav px-5 py-3 text-sm font-semibold sm:!w-auto">Submit Your Requirement</a>
+              <Link href="/spices" className="inline-flex w-full items-center justify-center rounded-lg border border-primary/30 bg-paper px-5 py-3 text-sm font-semibold text-primary hover:border-nav hover:text-nav sm:w-auto">Explore Our Products</Link>
+            </div>
+            <div className="mt-4 rounded-2xl border border-[#e6d5bc] bg-paper p-4 shadow-card">
+              <p className="font-serif text-xl text-primary">What you can expect</p>
+              <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-earth">
+                <li>A written requirement, not a published list price.</li>
+                <li>Supplier options compared only where quotations exist.</li>
+                <li>Unknown details marked as pending confirmation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section className="border-b border-[#e6d5bc] bg-beige/70">
-        <div className="max-w-7xl mx-auto px-4 py-6 md:py-8 grid md:grid-cols-2 gap-6 md:gap-10">
+      <section className="w-full px-4 py-12">
+        <h2 className="font-serif text-2xl sm:text-3xl text-primary">How sourcing works</h2>
+        <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+          {[
+            ["1", "Share Your Requirement", "Tell us the product, quantity and specification."],
+            ["2", "Confirm Specifications", "We clarify grade, quality, packaging and destination."],
+            ["3", "Find Suitable Vendors", "We look for relevant independent suppliers."],
+            ["4", "Compare Available Quotations", "We compare price, MOQ, specifications and timelines that suppliers actually provide."],
+            ["5", "Connect and Coordinate", "We connect you with the selected vendor and coordinate only the agreed scope."],
+          ].map(([step, title, text]) => (
+            <li key={step} className="card-spice p-4">
+              <p className="font-serif text-2xl text-nav">{step}</p>
+              <h3 className="mt-2 font-semibold text-primary">{title}</h3>
+              <p className="mt-2 text-sm text-muted leading-relaxed">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="requirement" className="bg-beige/60 border-y border-[#e6d5bc]">
+        <div className="max-w-4xl mx-auto px-4 py-12">
+          <h2 className="font-serif text-2xl sm:text-3xl text-primary">Submit your requirement</h2>
+          <p className="mt-3 text-muted leading-relaxed">Tell us the product and how to reach you. Packaging size will be as per your requirement and availability.</p>
+          <div className="mt-6">
+            <DeferredHomeRfq products={spices.map((spice) => spice.canonicalName)} />
+          </div>
+        </div>
+      </section>
+
+      <section className={`border-b border-[#e6d5bc] bg-beige/70 ${BELOW_FOLD}`}>
+        <div className="w-full px-4 py-6 md:py-8 grid md:grid-cols-2 gap-6 md:gap-10">
           <div>
             <h2 className="font-serif text-[1.35rem] sm:text-[1.5rem] md:text-[1.7rem] text-primary leading-snug">
               Single Spices and Traditional Blends
@@ -249,23 +311,23 @@ export default async function HomePage() {
           </div>
           <div>
             <h2 className="font-serif text-[1.35rem] sm:text-[1.5rem] md:text-[1.7rem] text-primary leading-snug">
-              From 100 gm to 1 Metric Ton
+              Packaging
             </h2>
             <p className="mt-3 text-sm md:text-base text-primary leading-relaxed">
-              Some buyers start with a small trial pack. Others ask for a larger quantity. Listed pack sizes run from {PACK_SIZE_RANGE}. You can test a spice before a larger order inside that range. Requirements above 1 metric ton may be discussed separately, and are not a standard pack size.
+              Packaging size will be as per your requirement and availability.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-10 md:py-14">
+      <section className={`w-full px-4 py-10 md:py-14 ${BELOW_FOLD}`}>
         <div className="text-center mb-8">
           <p className="spice-kicker">Spice-market collection</p>
           <h2 className="font-serif text-[1.35rem] sm:text-[1.5rem] md:text-[1.7rem] text-primary mt-2 leading-snug">Shop by Spice Type</h2>
-          <p className="mt-3 text-sm md:text-base text-muted max-w-3xl mx-auto leading-relaxed">
+          <p className="mt-3 text-sm md:text-base text-muted leading-relaxed">
             {productCount > 0
-              ? `Our catalogue has ${productCount} Indian spice products, each a real variety, form or pack size and not a thin duplicate listing. Browse by category:`
-              : "Browse the catalogue by category. Each listing is a real variety, form or pack size, not a thin duplicate."}
+              ? `Browse ${productCount} spices by category.`
+              : "Browse the catalogue by category."}
           </p>
         </div>
         <div className="grid grid-cols-4 md:grid-cols-8 gap-2 sm:gap-4">
@@ -288,7 +350,7 @@ export default async function HomePage() {
                   <Image src={c.image} alt="" fill className="object-cover" sizes="96px" />
                 )}
               </span>
-              <span className="mt-2 text-[10px] md:text-xs font-semibold text-primary leading-tight">{c.name}</span>
+              <span className="mt-2 text-[11px] md:text-xs font-semibold text-primary leading-tight break-words">{c.name}</span>
             </Link>
             );
           })}
@@ -314,8 +376,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-beige/50 border-y border-[#e6d5bc]">
-        <div className="max-w-7xl mx-auto px-4 py-14">
+      <section className={`bg-beige/50 border-y border-[#e6d5bc] ${BELOW_FOLD}`}>
+        <div className="w-full px-4 py-14">
         <h2 className="font-serif text-[1.35rem] sm:text-[1.5rem] md:text-[1.7rem] text-primary text-center mb-8 leading-snug">
           Indian masalas, bulk packs and recipes
         </h2>
@@ -327,7 +389,7 @@ export default async function HomePage() {
         ].map((card) => (
           <Link key={card.href} href={card.href} className="card-spice overflow-hidden group">
             <span className="relative block h-44 sm:h-56">
-              <Image src={card.img} alt="" fill className="object-cover group-hover:scale-[1.03] transition" sizes="(max-width: 640px) 100vw, (min-width: 768px) 33vw, 100vw" />
+              <Image src={card.img} alt="" fill quality={55} className="object-cover group-hover:scale-[1.03] transition" sizes="(max-width: 768px) 100vw, 33vw" />
               <span className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
               <h3 className="absolute bottom-3 left-4 right-4 font-serif text-2xl font-normal text-paper">{card.title}</h3>
             </span>
@@ -341,7 +403,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-14">
+      <section className={`w-full px-4 py-14 ${BELOW_FOLD}`}>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-3">
           <div>
             <p className="spice-kicker">From the spice kitchen</p>
@@ -353,23 +415,19 @@ export default async function HomePage() {
           </div>
           <Link href="/spices" className="text-nav font-semibold shrink-0">View catalogue →</Link>
         </div>
-        <p className="text-muted mb-6">
-          {productCount > 0
-            ? `${productCount} products from real varieties, forms and pack sizes — not thin duplicate listings.`
-            : "Open the catalogue to browse cumin, turmeric, pepper and masalas, then send an enquiry."}
-        </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {featured.map((s) => {
             const bilingual = featuredBilingualName(s.canonicalName, s.slug);
             return (
             <Link key={s.id} href={`/spices/${s.slug}`} className="card-spice overflow-hidden">
-              <span className="relative block h-40 w-full bg-beige">
+              <span className="relative block aspect-[4/3] w-full bg-beige">
                 <Image
                   src={spiceStockImagePath(`${s.slug} ${s.canonicalName}`)}
                   alt={s.canonicalName}
                   fill
+                  quality={60}
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 />
               </span>
               <span className="block p-5">
@@ -389,32 +447,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-12 md:py-16 text-center">
-        <p className="spice-kicker tracking-[0.14em] sm:tracking-[0.16em]">{site.tagline}</p>
-        <h1 className="spice-heading text-[1.55rem] sm:text-[1.7rem] md:text-[2.05rem] lg:text-[2.15rem] mt-2 leading-[1.2] max-w-4xl mx-auto">
-          {HOME_H1}
-        </h1>
-        {HOME_INTRO.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="mt-3 text-[0.9rem] sm:text-[0.95rem] md:text-[1.05rem] font-sans font-normal leading-relaxed text-primary max-w-3xl mx-auto"
-          >
-            {paragraph}
-          </p>
-        ))}
-        <p className="mt-3 text-[0.95rem] sm:text-base text-primary">{site.homepageSubline}</p>
-        <p className="mt-2 font-serif italic text-base sm:text-lg text-nav">{site.promise}</p>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-4 py-14">
+      <section className={`w-full px-4 py-14 ${BELOW_FOLD}`}>
         <h2 className="spice-heading text-[1.35rem] sm:text-[1.5rem] md:text-[1.7rem] mt-2 mb-3 leading-snug">Why Buyers Enquire with Us</h2>
-        <p className="text-muted max-w-3xl mb-6">
+        <p className="text-muted mb-6">
           Most spice websites show one price for one pack size and leave you to guess the rest. We do it differently, because real wholesale does not work that way.
         </p>
         <TrustBadges className="mb-8" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            ["Tell us your quantity", `You do not pick from fixed pack buttons. Cumin is one product, and you tell us how much you need, from ${PACK_SIZE_RANGE}. Larger requirements may be discussed separately, and are not a standard or guaranteed pack size.`],
+            ["Tell us your quantity", "Say how much you need in the enquiry. We reply with the options for that order."],
             ["Your price is for your order", "Grade, crop, packaging and destination all change the final number, so we confirm it in our reply instead of showing a list price that will not match your lot."],
             ["We know who we are talking to", "The enquiry asks for your company and the type of request — a commercial order, a sample request or a generic product enquiry — so the reply fits that enquiry."],
             ["Whole spices and masalas, one catalogue", "Single spices and traditional blends sit together, each with its own photograph."],
@@ -428,13 +469,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-6 md:py-8">
+      <section className={`w-full px-4 py-6 md:py-8 ${BELOW_FOLD}`}>
         <div className="card-spice relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 z-0 md:hidden" aria-hidden="true">
             <Image
               src="/images/global-shipping-banner.jpg"
               alt=""
               fill
+              quality={45}
               className="object-cover object-[82%_center]"
               sizes="100vw"
             />
@@ -468,6 +510,7 @@ export default async function HomePage() {
                 src="/images/global-shipping-banner.jpg"
                 alt=""
                 fill
+                quality={45}
                 className="object-cover object-[68%_center]"
                 sizes="45vw"
               />
@@ -479,27 +522,14 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="mt-4 md:mt-5 rounded-lg border border-[#e6d5bc] bg-beige/50 p-4 sm:p-5 md:p-6">
-          <p className="spice-kicker tracking-[0.14em] sm:tracking-[0.16em]">UAE and Middle East</p>
-          <h2 className="font-serif text-[1.2rem] sm:text-[1.35rem] md:text-[1.5rem] mt-2 text-primary leading-snug">Indian Spices for the UAE and Middle East</h2>
-          <p className="mt-2.5 text-[0.9rem] md:text-[0.98rem] leading-relaxed text-muted max-w-3xl">
-            Importers, hotels and food businesses in Dubai, Abu Dhabi, Saudi Arabia, Qatar and the wider GCC can send us a bulk enquiry too.
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Link href="/middle-east" className="btn-primary shrink-0 !w-auto px-5 py-2.5 text-sm font-semibold">Middle East hubs</Link>
-            <Link href="/middle-east/dubai" className="text-nav font-semibold whitespace-nowrap text-sm leading-none">Dubai</Link>
-            <Link href="/middle-east/abu-dhabi" className="text-nav font-semibold whitespace-nowrap text-sm leading-none">Abu Dhabi</Link>
-            <Link href="/markets/uae" className="text-nav font-semibold whitespace-nowrap text-sm leading-none">UAE keyword hub</Link>
-          </div>
-        </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-6 md:py-8">
+      <section className={`w-full px-4 py-6 md:py-8 ${BELOW_FOLD}`}>
         <div className="card-spice overflow-hidden">
           <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:grid-cols-2 items-stretch">
             <div className="relative z-10 flex flex-col items-start justify-center bg-[#fbf6ee] px-4 py-4 sm:px-5 sm:py-5 md:px-8 md:py-6 min-w-0">
               <h2 className="spice-heading text-[1.2rem] sm:text-[1.35rem] md:text-[1.5rem] leading-snug">Ready to Order? Tell Us What You Need</h2>
-              <p className="mt-2.5 max-w-xl text-[0.9rem] md:text-[0.98rem] leading-[1.5] md:leading-relaxed text-primary">
+              <p className="mt-2.5 text-[0.9rem] md:text-[0.98rem] leading-[1.5] md:leading-relaxed text-primary">
                 Send us your requirements: the spices you want, the quantity, and where it needs to go. Our team will get back to you with availability and details.
               </p>
               <Link href="/enquiry" className="btn-primary mt-3 md:mt-4 !w-auto px-4 py-2 md:px-5 md:py-2.5 text-sm font-semibold">Request a Wholesale Quote →</Link>
@@ -509,6 +539,7 @@ export default async function HomePage() {
                 src="/images/tell-us-what-you-need-spices.png"
                 alt=""
                 fill
+                quality={60}
                 className="object-cover object-[80%_center] md:object-[82%_center]"
                 sizes="(max-width: 768px) 45vw, 50vw"
               />
@@ -523,49 +554,9 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-
-        <div className="card-spice overflow-hidden mt-4 md:mt-5">
-          <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:grid-cols-2 items-stretch">
-            <div className="relative z-10 flex flex-col justify-center bg-[#fbf6ee] px-4 py-4 sm:px-5 sm:py-5 md:px-8 md:py-6 min-w-0">
-              <p className="spice-kicker tracking-[0.14em] sm:tracking-[0.16em] flex items-center gap-3">
-                Wholesale Enquiries
-                <span className="hidden sm:block h-px w-10 bg-nav" aria-hidden="true" />
-              </p>
-              <h2 className="font-serif text-[1.2rem] sm:text-[1.35rem] md:text-[1.5rem] text-primary mt-2 leading-snug">
-                Request a Wholesale Quote
-              </h2>
-              <p className="mt-2.5 text-[0.9rem] md:text-[0.98rem] leading-[1.5] md:leading-relaxed text-primary max-w-md">
-                Send us the spices you want, the quantity, and where it needs to go. Our team will reply with availability and details.
-              </p>
-              <Link href="/enquiry" className="btn-primary mt-3 md:mt-4 self-start !w-auto rounded-xl px-4 py-2 md:px-5 md:py-2.5 text-sm font-semibold">
-                Enquire Now →
-              </Link>
-              <Link href="/markets" className="text-nav font-semibold mt-2.5 self-start inline-flex items-center text-sm leading-snug">
-                Explore Export Markets →
-              </Link>
-            </div>
-            <div className="relative min-h-[11rem] md:min-h-[13.5rem] lg:min-h-[15rem] overflow-hidden bg-[#fbf6ee]">
-              <Image
-                src="/images/wholesale-enquiries-card.png"
-                alt=""
-                fill
-                className="object-cover object-[72%_center] md:object-[center_52%]"
-                sizes="(max-width: 768px) 45vw, 50vw"
-              />
-              <span
-                className="pointer-events-none absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-[#fbf6ee] via-[#fbf6ee]/65 to-transparent md:hidden"
-                aria-hidden="true"
-              />
-              <span
-                className="pointer-events-none absolute inset-y-0 left-0 hidden w-[38%] bg-gradient-to-r from-[#fbf6ee] via-[#fbf6ee]/50 to-transparent md:block"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-        </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-14">
+      <section className={`w-full px-4 py-14 ${BELOW_FOLD}`}>
         <h2 className="spice-heading text-[1.35rem] sm:text-[1.5rem] md:text-[1.7rem] leading-snug">Frequently Asked Questions</h2>
         <div className="mt-6 grid md:grid-cols-2 gap-4">
           {homeFaqs.map((faq) => (
@@ -577,7 +568,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-14">
+      <section className={`w-full px-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-14 ${BELOW_FOLD}`}>
         <h2 className="spice-heading text-2xl sm:text-3xl mb-4">Customer reviews</h2>
         <ProductReviewsPreview />
       </section>

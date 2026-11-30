@@ -1,4 +1,5 @@
 import { BULK_PACK_SIZES } from "@/lib/catalogue";
+import { FOOD_FAMILIES } from "./food-families";
 
 export const site = {
   name: "SpicyCenter",
@@ -31,20 +32,13 @@ export const STORE_LOCATIONS = [
   },
 ] as const;
 
-export const navItems = [
-  { label: "Catalogue", href: "/spices" },
-  { label: "Enquire Now", href: "/enquiry" },
-  { label: "Spice Guide", href: "/spice-guide" },
-  { label: "Indian Spices", href: "/indian-spice-regions" },
-  { label: "Masalas", href: "/spices/indian-masalas" },
-  { label: "Recipes", href: "/recipes" },
-  { label: "Journal", href: "/journal" },
-  { label: "Markets", href: "/markets" },
-  { label: "Middle East", href: "/middle-east" },
-  { label: "Food sourcing", href: "/food" },
-  { label: "Guides", href: "/guides" },
-  { label: "About", href: "/about" },
-] as const;
+export type NavChild = { readonly label: string; readonly href: string };
+
+export type NavItem = {
+  readonly label: string;
+  readonly href: string;
+  readonly children?: readonly NavChild[];
+};
 
 export const regionLinks = [
   { label: "Kerala", slug: "kerala" },
@@ -134,7 +128,7 @@ export const cityLinks: CityLink[] = [];
 export const homeBanners = [
   {
     src: "/images/banner-1.jpg",
-    alt: "Authentic Indian spices from our farms to your kitchen — SpicyCenter",
+    alt: "Premium spices and herbs — pure, aromatic and naturally sourced. SpicyCenter",
     href: "/spices",
   },
   {
@@ -162,6 +156,36 @@ export const exploreCategories = [
   { slug: "bulk-spices", name: "Bulk Spices", href: "/spices/bulk-spices", image: "/images/cat-7.jpg" },
 ] as const;
 
+export const catalogNavChildren: readonly NavChild[] = [
+  { label: "All spices", href: "/spices" },
+  ...exploreCategories.map((c) => ({ label: c.name, href: c.href })),
+];
+
+export const indianSpiceNavChildren: readonly NavChild[] = [
+  { label: "All regions", href: "/indian-spice-regions" },
+  ...regionLinks.map((r) => ({ label: r.label, href: `/indian-spice-regions/${r.slug}` })),
+];
+
+export const foodSourcingNavChildren: readonly NavChild[] = [
+  { label: "All food families", href: "/food" },
+  ...FOOD_FAMILIES.map((f) => ({ label: f.name, href: `/food/${f.slug}` })),
+];
+
+export const navItems: readonly NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Catalog", href: "/spices", children: catalogNavChildren },
+  { label: "Spice Guide", href: "/spice-guide" },
+  { label: "Indian Spices", href: "/indian-spice-regions", children: indianSpiceNavChildren },
+  { label: "Masalas", href: "/spices/indian-masalas" },
+  { label: "Recipes", href: "/recipes" },
+  { label: "Journal", href: "/journal" },
+  { label: "Markets", href: "/markets" },
+  { label: "Food sourcing", href: "/food", children: foodSourcingNavChildren },
+  { label: "Guides", href: "/guides" },
+  { label: "About", href: "/about" },
+  { label: "Enquire Now", href: "/enquiry" },
+];
+
 export const packSizes = BULK_PACK_SIZES;
 
 export const homeCategoryOrder = exploreCategories.map((c) => c.slug);
@@ -187,8 +211,8 @@ export const testimonials: readonly {
 
 export const faqs = [
   {
-    q: "Which pack sizes can I enquire about?",
-    a: `Catalogue pack sizes are ${packSizes.join(", ")}. These are pack sizes, not prices. 1 metric ton is 1,000 kg.`,
+    q: "How do I tell you the quantity?",
+    a: "Packaging size will be as per your requirement and availability. Tell us what you need in the enquiry.",
   },
   {
     q: "Do you show prices on the website?",

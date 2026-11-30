@@ -4,7 +4,11 @@ import { blogPosts } from "@/lib/content/blog-posts";
 
 /** Compact site knowledge injected into the chatbot system prompt. */
 export function buildChatKnowledge(): string {
-  const pages = navItems.map((n) => `- ${n.label}: ${siteUrl}${n.href}`);
+  const pages = navItems.flatMap((n) => {
+    const lines = [`- ${n.label}: ${siteUrl}${n.href}`];
+    for (const child of n.children ?? []) lines.push(`  - ${child.label}: ${siteUrl}${child.href}`);
+    return lines;
+  });
 
   const faqBlock = faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
@@ -16,7 +20,7 @@ ${site.tagline}
 ${site.description}
 
 ## What we offer
-An Indian spice catalogue for business enquiries. Pack sizes: 100 gm, 200 gm, 500 gm, 1 kg, 5 kg, 10 kg, 15 kg, 20 kg, 25 kg, 1 metric ton (1,000 kg). No checkout and no prices on the site. Worldwide delivery timing is confirmed on enquiry. Origin: India. No medical claims.
+An Indian spice catalogue for business enquiries. Packaging size will be as per your requirement and availability. Do not quote a fixed pack-size list. No checkout and no prices on the site. Worldwide delivery timing is confirmed on enquiry. Origin: India. No medical claims.
 
 ## Categories
 ${navItems.map((n) => `- ${n.label}: ${siteUrl}${n.href}`).join("\n")}

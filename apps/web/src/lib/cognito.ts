@@ -7,6 +7,10 @@ import {
   CognitoUserAttribute,
   type CognitoUserSession,
 } from "amazon-cognito-identity-js";
+import { storeAuth, type AuthUser } from "./auth-session";
+
+export type { AuthUser };
+export { loadStoredAuth, storeAuth } from "./auth-session";
 
 const poolId = process.env.NEXT_PUBLIC_COGNITO_USER_POOL_ID;
 const clientId = process.env.NEXT_PUBLIC_COGNITO_CLIENT_ID;
@@ -17,46 +21,32 @@ const userPool =
     ? new CognitoUserPool({ UserPoolId: poolId, ClientId: clientId })
     : null;
 
-export interface AuthUser {
-  email: string;
-  name?: string;
-  token: string;
-  isAdmin: boolean;
-  isSuperAdmin: boolean;
-  /** Cognito `email` group — /ses-email module */
-  isEmailMarketer: boolean;
-  /** Cognito `vendor` group — vendor portal with server-side isolation */
-  isVendor: boolean;
-  vendorSlug?: string;
-}
-
 export interface RegisterResult {
   userConfirmed: boolean;
   deliveryDestination?: string;
   deliveryMedium?: string;
+  /** Shown only when local dev auth is on, so the OTP step can be tested without email. */
+  devCode?: string;
 }
 
-const STORAGE_KEY = "hr_ecom_auth";
+const DEV_OTP_KEY = "hr_dev_signup_otp";
 
-export function loadStoredAuth(): AuthUser | null {
-  if (typeof window === "undefined") return null;
+function rememberDevOtp(email: string): string {
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  sessionStorage.setItem(DEV_OTP_KEY, JSON.stringify({ email: email.trim().toLowerCase(), code }));
+  return code;
+}
+
+function readDevOtp(email: string): string | undefined {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as AuthUser;
-    return {
-      ...parsed,
-      isEmailMarketer: Boolean(parsed.isEmailMarketer ?? parsed.isSuperAdmin),
-      isVendor: Boolean(parsed.isVendor),
-    };
+    const raw = sessionStorage.getItem(DEV_OTP_KEY);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as { email?: string; code?: string };
+    if (parsed.email !== email.trim().toLowerCase()) return undefined;
+    return parsed.code;
   } catch {
-    return null;
+    return undefined;
   }
-}
-
-export function storeAuth(user: AuthUser | null) {
-  if (user) localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-  else localStorage.removeItem(STORAGE_KEY);
 }
 
 export class NewPasswordRequiredError extends Error {
@@ -203,7 +193,7 @@ export function register(
   name?: string
 ): Promise<RegisterResult> {
   if (!userPool && devAuth) {
-    return Promise.resolve({ userConfirmed: true });
+    return Promise.resolve({ userConfirmed: false, devCode: rememberDevOtp(email) });
   }
 
   if (!userPool) {
@@ -331,7 +321,14 @@ export function formatAuthError(err: unknown): string {
 }
 
 export function confirmSignUp(email: string, code: string): Promise<void> {
-  if (!userPool && devAuth) return Promise.resolve();
+  if (!userPool && devAuth) {
+    const expected = readDevOtp(email);
+    if (!expected || expected !== code.trim()) {
+      return Promise.reject(Object.assign(new Error("That code is invalid or expired. Request a new code and try again."), { code: "CodeMismatchException" }));
+    }
+    sessionStorage.removeItem(DEV_OTP_KEY);
+    return Promise.resolve();
+  }
   if (!userPool) return Promise.reject(new Error("Auth not configured."));
 
   return new Promise((resolve, reject) => {
@@ -343,8 +340,8 @@ export function confirmSignUp(email: string, code: string): Promise<void> {
   });
 }
 
-export function resendConfirmationCode(email: string): Promise<void> {
-  if (!userPool && devAuth) return Promise.resolve();
+export function resendConfirmationCode(email: string): Promise<string | void> {
+  if (!userPool && devAuth) return Promise.resolve(rememberDevOtp(email));
   if (!userPool) return Promise.reject(new Error("Auth not configured."));
 
   return new Promise((resolve, reject) => {

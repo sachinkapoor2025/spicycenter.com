@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { LeadsPanel } from "@/components/admin/LeadsPanel";
 
-export default function AdminLeadsRedirectPage() {
-  redirect("/admin/boost-sales?tab=leads");
+export default function AdminLeadsPage() {
+  return <LeadsPanel />;
 }

@@ -10,7 +10,7 @@ export const metadata: Metadata = withAbsoluteSocialTitle(
   pageMetadata({
     title: ENQUIRY_META_TITLE,
     description:
-      "Request a wholesale quote for Indian spices, from 100 gm to 1 metric ton. Tell us your quantity and destination for the UK, Europe or worldwide and we will reply.",
+      "Request a wholesale quote for Indian spices. Packaging size will be as per your requirement and availability. Tell us the product and destination and we will reply.",
     path: "/enquiry",
     absoluteTitle: true,
   }),
