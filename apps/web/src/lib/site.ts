@@ -128,7 +128,7 @@ export const cityLinks: CityLink[] = [];
 export const homeBanners = [
   {
     src: "/images/banner-1.jpg",
-    alt: "Authentic Indian spices from our farms to your kitchen — SpicyCenter",
+    alt: "Premium spices and herbs — pure, aromatic and naturally sourced. SpicyCenter",
     href: "/spices",
   },
   {
