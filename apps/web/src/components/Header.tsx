@@ -8,7 +8,6 @@ import { SearchBar } from "@/components/SearchBar";
 import { SiteLogoLink } from "@/components/SiteLogo";
 import { CountrySelector } from "@/components/CountrySelector";
 import { EnquireNowButton } from "@/components/EnquireNowButton";
-import { useEnquiry } from "@/lib/enquiry-context";
 
 const navLinkClass = (active: boolean) =>
   `inline-flex items-center gap-1 shrink-0 rounded-md px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
@@ -105,7 +104,6 @@ export function Header() {
   const activeCategory = searchParams.get("category");
   const [menuOpen, setMenuOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
-  const { openEnquiry } = useEnquiry();
 
   const pathMatches = (href: string) => {
     if (href === "/") return pathname === "/" && !activeCategory;
@@ -255,17 +253,6 @@ export function Header() {
               <div className="px-2 pb-3 space-y-2">
                 <CountrySelector />
               </div>
-              <Link
-                href="/account"
-                onClick={closeMenu}
-                className={`block rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
-                  pathname.startsWith("/account")
-                    ? "bg-nav text-white"
-                    : "text-primary hover:bg-nav hover:text-white"
-                }`}
-              >
-                Account
-              </Link>
               {navItems.filter((item) => item.href !== "/enquiry").map((item) =>
                 item.children ? (
                   <div key={item.href}>
@@ -315,41 +302,20 @@ export function Header() {
                 )
               )}
 
-            <Link
-              href="/wishlist"
-              onClick={closeMenu}
-              className={`block rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
-                pathname === "/wishlist"
-                  ? "bg-nav text-white"
-                    : "text-primary hover:bg-nav hover:text-white"
-              }`}
-            >
-              Wish Lists
-            </Link>
-            <Link
-              href="/contact"
-              onClick={closeMenu}
-              className="block rounded-lg px-4 py-3 text-sm font-semibold text-primary hover:bg-nav hover:text-white transition-colors"
-            >
-              Contact
-            </Link>
-            <Link
-              href="/faq"
-              onClick={closeMenu}
-              className="block rounded-lg px-4 py-3 text-sm font-semibold text-primary hover:bg-nav hover:text-white transition-colors"
-            >
-              Help / FAQ
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                closeMenu();
-                openEnquiry();
-              }}
-              className="block w-full text-left rounded-lg px-4 py-3 text-sm font-semibold text-primary hover:bg-nav hover:text-white transition-colors"
-            >
-              Enquire Now
-            </button>
+              <Link
+                href="/contact"
+                onClick={closeMenu}
+                className="block rounded-lg px-4 py-3 text-sm font-semibold text-primary hover:bg-nav hover:text-white transition-colors"
+              >
+                Contact
+              </Link>
+              <Link
+                href="/faq"
+                onClick={closeMenu}
+                className="block rounded-lg px-4 py-3 text-sm font-semibold text-primary hover:bg-nav hover:text-white transition-colors"
+              >
+                Help / FAQ
+              </Link>
             </nav>
           </aside>
         </>
