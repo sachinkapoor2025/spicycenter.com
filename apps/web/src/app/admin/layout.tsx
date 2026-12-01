@@ -40,7 +40,6 @@ const navItems: NavItem[] = [
       { href: "/admin/boost-sales?tab=welcome-leads", label: "Welcome Leads" },
       { href: "/admin/boost-sales?tab=carts", label: "Abandoned Carts" },
       { href: "/admin/boost-sales?tab=coupons", label: "Coupons" },
-      { href: "/admin/boost-sales?tab=leads", label: "Leads" },
     ],
   },
   { type: "link", href: "/admin/products", label: "Products", vendorAllowed: true },
