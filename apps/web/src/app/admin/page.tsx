@@ -161,7 +161,7 @@ export default function AdminDashboard() {
         {[
           { href: "/admin/leads", title: "Leads", desc: "Enquiry leads and follow-up" },
           { href: "/admin/analytics", title: "Analytics", desc: "Top products & searches" },
-          { href: "/admin/boost-sales", title: "Boost Sales", desc: "Leads, carts & coupons" },
+          { href: "/admin/boost-sales", title: "Boost Sales", desc: "Welcome leads, carts & coupons" },
           { href: "/admin/products", title: "Products", desc: "Add, edit, bulk upload" },
           { href: "/admin/categories", title: "Categories", desc: "Organize catalog" },
           { href: "/admin/expense-settlement", title: "Expense & Settlement", desc: "Expenses & settlements" },
